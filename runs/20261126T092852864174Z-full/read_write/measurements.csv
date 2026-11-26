@@ -1,0 +1,841 @@
+corpus,repeat,scheme,operation,target,returned,rewrites,total_ns,edit_and_label_ns,max_key_bytes
+Flask,0,dde,insert,head,0,0,15707800,126300,15
+Flask,0,dde,delete,head,0,0,21866900,36000,15
+Flask,0,dde,insert,head,0,0,22116300,113900,15
+Flask,0,dde,delete,head,0,0,21470600,35600,15
+Flask,0,dde,insert,middle,0,0,20707900,152000,18
+Flask,0,dde,delete,middle,0,0,21748900,32900,18
+Flask,0,dde,insert,middle,0,0,22415800,121400,18
+Flask,0,dde,delete,middle,0,0,41199700,34200,18
+Flask,0,dde,insert,tail,0,0,20750300,166700,18
+Flask,0,dde,delete,tail,0,0,15102700,30600,18
+Flask,0,dde,insert,tail,0,0,17036700,123400,18
+Flask,0,dde,delete,tail,0,0,15938200,33200,18
+Flask,0,dde,exact,record,1,0,31630,0,0
+Flask,0,dde,descendants,record,99,0,58086,0,0
+Flask,0,dde,exact,edited,1,0,39898,0,0
+Flask,0,dde,descendants,edited,832,0,258756,0,0
+Flask,0,dde,exact,edited_child,1,0,27928,0,0
+Flask,0,dde,descendants,edited_child,25,0,35748,0,0
+Flask,0,dde,exact,dataset,1,0,34634,0,0
+Flask,0,dde,descendants,dataset,3046,0,932580,0,0
+Flask,0,ordpath,insert,head,0,0,17849600,124300,15
+Flask,0,ordpath,delete,head,0,0,19500000,29800,15
+Flask,0,ordpath,insert,head,0,0,15825500,115200,15
+Flask,0,ordpath,delete,head,0,0,14928500,26900,15
+Flask,0,ordpath,insert,middle,0,0,17982800,97400,15
+Flask,0,ordpath,delete,middle,0,0,16052200,26300,15
+Flask,0,ordpath,insert,middle,0,0,16065800,139000,15
+Flask,0,ordpath,delete,middle,0,0,16029400,27700,15
+Flask,0,ordpath,insert,tail,0,0,15993200,108100,15
+Flask,0,ordpath,delete,tail,0,0,18049500,29400,15
+Flask,0,ordpath,insert,tail,0,0,16632400,108800,15
+Flask,0,ordpath,delete,tail,0,0,18145500,29200,15
+Flask,0,ordpath,exact,record,1,0,29026,0,0
+Flask,0,ordpath,descendants,record,99,0,56794,0,0
+Flask,0,ordpath,exact,edited,1,0,28926,0,0
+Flask,0,ordpath,descendants,edited,832,0,256608,0,0
+Flask,0,ordpath,exact,edited_child,1,0,29964,0,0
+Flask,0,ordpath,descendants,edited_child,25,0,35056,0,0
+Flask,0,ordpath,exact,dataset,1,0,35054,0,0
+Flask,0,ordpath,descendants,dataset,3046,0,921660,0,0
+Flask,0,dewey,insert,head,0,832,20771000,342200,15
+Flask,0,dewey,delete,head,0,806,20845300,227500,15
+Flask,0,dewey,insert,head,0,832,24022900,320500,15
+Flask,0,dewey,delete,head,0,806,18156300,264300,15
+Flask,0,dewey,insert,middle,0,416,16784500,198700,15
+Flask,0,dewey,delete,middle,0,390,16633600,126100,15
+Flask,0,dewey,insert,middle,0,416,17608700,203200,15
+Flask,0,dewey,delete,middle,0,390,17284000,125600,15
+Flask,0,dewey,insert,tail,0,0,12694400,108800,15
+Flask,0,dewey,delete,tail,0,26,15140200,38400,15
+Flask,0,dewey,insert,tail,0,0,14408700,109400,15
+Flask,0,dewey,delete,tail,0,26,18358200,38700,15
+Flask,0,dewey,exact,record,1,0,30740,0,0
+Flask,0,dewey,descendants,record,99,0,55354,0,0
+Flask,0,dewey,exact,edited,1,0,28394,0,0
+Flask,0,dewey,descendants,edited,832,0,272684,0,0
+Flask,0,dewey,exact,edited_child,1,0,29476,0,0
+Flask,0,dewey,descendants,edited_child,25,0,45372,0,0
+Flask,0,dewey,exact,dataset,1,0,32800,0,0
+Flask,0,dewey,descendants,dataset,3046,0,895926,0,0
+Flask,1,ordpath,insert,head,0,0,17633300,121600,15
+Flask,1,ordpath,delete,head,0,0,17392000,28900,15
+Flask,1,ordpath,insert,head,0,0,14763300,102200,15
+Flask,1,ordpath,delete,head,0,0,20904600,25500,15
+Flask,1,ordpath,insert,middle,0,0,20057700,127300,15
+Flask,1,ordpath,delete,middle,0,0,18996700,25100,15
+Flask,1,ordpath,insert,middle,0,0,17640400,141000,15
+Flask,1,ordpath,delete,middle,0,0,17936900,25800,15
+Flask,1,ordpath,insert,tail,0,0,19386100,109200,15
+Flask,1,ordpath,delete,tail,0,0,16886000,25400,15
+Flask,1,ordpath,insert,tail,0,0,19175200,111000,15
+Flask,1,ordpath,delete,tail,0,0,20970700,28900,15
+Flask,1,ordpath,exact,record,1,0,28318,0,0
+Flask,1,ordpath,descendants,record,99,0,55104,0,0
+Flask,1,ordpath,exact,edited,1,0,38630,0,0
+Flask,1,ordpath,descendants,edited,832,0,274956,0,0
+Flask,1,ordpath,exact,edited_child,1,0,27334,0,0
+Flask,1,ordpath,descendants,edited_child,25,0,42098,0,0
+Flask,1,ordpath,exact,dataset,1,0,28796,0,0
+Flask,1,ordpath,descendants,dataset,3046,0,936602,0,0
+Flask,1,dde,insert,head,0,0,17149500,121700,15
+Flask,1,dde,delete,head,0,0,20320000,53300,15
+Flask,1,dde,insert,head,0,0,30885000,125800,15
+Flask,1,dde,delete,head,0,0,18927000,37500,15
+Flask,1,dde,insert,middle,0,0,23668400,201000,18
+Flask,1,dde,delete,middle,0,0,19197200,41000,18
+Flask,1,dde,insert,middle,0,0,31086400,194200,18
+Flask,1,dde,delete,middle,0,0,20467000,55800,18
+Flask,1,dde,insert,tail,0,0,27590900,333200,18
+Flask,1,dde,delete,tail,0,0,19332000,67500,18
+Flask,1,dde,insert,tail,0,0,19476300,198600,18
+Flask,1,dde,delete,tail,0,0,27651500,92400,18
+Flask,1,dde,exact,record,1,0,108014,0,0
+Flask,1,dde,descendants,record,99,0,184816,0,0
+Flask,1,dde,exact,edited,1,0,111116,0,0
+Flask,1,dde,descendants,edited,832,0,790900,0,0
+Flask,1,dde,exact,edited_child,1,0,105746,0,0
+Flask,1,dde,descendants,edited_child,25,0,132344,0,0
+Flask,1,dde,exact,dataset,1,0,108126,0,0
+Flask,1,dde,descendants,dataset,3046,0,2664142,0,0
+Flask,1,dewey,insert,head,0,832,22290400,528900,15
+Flask,1,dewey,delete,head,0,806,27287700,436600,15
+Flask,1,dewey,insert,head,0,832,28030500,453800,15
+Flask,1,dewey,delete,head,0,806,29712100,3446100,15
+Flask,1,dewey,insert,middle,0,416,23511800,293200,15
+Flask,1,dewey,delete,middle,0,390,24908500,336100,15
+Flask,1,dewey,insert,middle,0,416,23662700,301100,15
+Flask,1,dewey,delete,middle,0,390,24498900,218500,15
+Flask,1,dewey,insert,tail,0,0,21581800,153100,15
+Flask,1,dewey,delete,tail,0,26,19196500,53400,15
+Flask,1,dewey,insert,tail,0,0,23386000,284500,15
+Flask,1,dewey,delete,tail,0,26,20999600,56400,15
+Flask,1,dewey,exact,record,1,0,106346,0,0
+Flask,1,dewey,descendants,record,99,0,184384,0,0
+Flask,1,dewey,exact,edited,1,0,106160,0,0
+Flask,1,dewey,descendants,edited,832,0,781656,0,0
+Flask,1,dewey,exact,edited_child,1,0,106632,0,0
+Flask,1,dewey,descendants,edited_child,25,0,131542,0,0
+Flask,1,dewey,exact,dataset,1,0,106254,0,0
+Flask,1,dewey,descendants,dataset,3046,0,2705520,0,0
+Flask,2,dewey,insert,head,0,832,26862200,855000,15
+Flask,2,dewey,delete,head,0,806,24631000,396100,15
+Flask,2,dewey,insert,head,0,832,21475500,434900,15
+Flask,2,dewey,delete,head,0,806,26095600,815900,15
+Flask,2,dewey,insert,middle,0,416,22395800,360100,15
+Flask,2,dewey,delete,middle,0,390,22131600,574500,15
+Flask,2,dewey,insert,middle,0,416,20145800,393000,15
+Flask,2,dewey,delete,middle,0,390,21802900,394000,15
+Flask,2,dewey,insert,tail,0,0,25099700,304800,15
+Flask,2,dewey,delete,tail,0,26,25534000,87700,15
+Flask,2,dewey,insert,tail,0,0,24802700,279000,15
+Flask,2,dewey,delete,tail,0,26,25922600,128700,15
+Flask,2,dewey,exact,record,1,0,81298,0,0
+Flask,2,dewey,descendants,record,99,0,159914,0,0
+Flask,2,dewey,exact,edited,1,0,97378,0,0
+Flask,2,dewey,descendants,edited,832,0,560224,0,0
+Flask,2,dewey,exact,edited_child,1,0,56492,0,0
+Flask,2,dewey,descendants,edited_child,25,0,69818,0,0
+Flask,2,dewey,exact,dataset,1,0,51752,0,0
+Flask,2,dewey,descendants,dataset,3046,0,3297900,0,0
+Flask,2,ordpath,insert,head,0,0,20094000,168700,15
+Flask,2,ordpath,delete,head,0,0,22248800,47500,15
+Flask,2,ordpath,insert,head,0,0,20300400,162500,15
+Flask,2,ordpath,delete,head,0,0,21843500,63700,15
+Flask,2,ordpath,insert,middle,0,0,20963600,328300,15
+Flask,2,ordpath,delete,middle,0,0,20696400,59900,15
+Flask,2,ordpath,insert,middle,0,0,25420500,316400,15
+Flask,2,ordpath,delete,middle,0,0,21887900,46000,15
+Flask,2,ordpath,insert,tail,0,0,22340000,195100,15
+Flask,2,ordpath,delete,tail,0,0,20527300,48500,15
+Flask,2,ordpath,insert,tail,0,0,20246000,187400,15
+Flask,2,ordpath,delete,tail,0,0,22218000,88400,15
+Flask,2,ordpath,exact,record,1,0,107180,0,0
+Flask,2,ordpath,descendants,record,99,0,182786,0,0
+Flask,2,ordpath,exact,edited,1,0,106954,0,0
+Flask,2,ordpath,descendants,edited,832,0,630708,0,0
+Flask,2,ordpath,exact,edited_child,1,0,52400,0,0
+Flask,2,ordpath,descendants,edited_child,25,0,70664,0,0
+Flask,2,ordpath,exact,dataset,1,0,83826,0,0
+Flask,2,ordpath,descendants,dataset,3046,0,1224274,0,0
+Flask,2,dde,insert,head,0,0,16671600,344200,15
+Flask,2,dde,delete,head,0,0,21400700,68500,15
+Flask,2,dde,insert,head,0,0,21183900,158600,15
+Flask,2,dde,delete,head,0,0,23705700,57600,15
+Flask,2,dde,insert,middle,0,0,23756700,196300,18
+Flask,2,dde,delete,middle,0,0,23765600,64600,18
+Flask,2,dde,insert,middle,0,0,24081600,186500,18
+Flask,2,dde,delete,middle,0,0,21190900,74700,18
+Flask,2,dde,insert,tail,0,0,21227200,196200,18
+Flask,2,dde,delete,tail,0,0,24690300,73800,18
+Flask,2,dde,insert,tail,0,0,27209600,283700,18
+Flask,2,dde,delete,tail,0,0,23896500,53200,18
+Flask,2,dde,exact,record,1,0,50782,0,0
+Flask,2,dde,descendants,record,99,0,94648,0,0
+Flask,2,dde,exact,edited,1,0,55300,0,0
+Flask,2,dde,descendants,edited,832,0,767108,0,0
+Flask,2,dde,exact,edited_child,1,0,112910,0,0
+Flask,2,dde,descendants,edited_child,25,0,117214,0,0
+Flask,2,dde,exact,dataset,1,0,77858,0,0
+Flask,2,dde,descendants,dataset,3046,0,2065526,0,0
+Flask,3,dde,insert,head,0,0,22512000,166900,15
+Flask,3,dde,delete,head,0,0,22801700,85700,15
+Flask,3,dde,insert,head,0,0,24499700,190500,15
+Flask,3,dde,delete,head,0,0,23970500,68700,15
+Flask,3,dde,insert,middle,0,0,22547300,326700,18
+Flask,3,dde,delete,middle,0,0,19847800,82300,18
+Flask,3,dde,insert,middle,0,0,25227400,162000,18
+Flask,3,dde,delete,middle,0,0,22439400,56100,18
+Flask,3,dde,insert,tail,0,0,27248600,177300,18
+Flask,3,dde,delete,tail,0,0,24337400,61200,18
+Flask,3,dde,insert,tail,0,0,21589100,238600,18
+Flask,3,dde,delete,tail,0,0,20966700,63800,18
+Flask,3,dde,exact,record,1,0,56816,0,0
+Flask,3,dde,descendants,record,99,0,96098,0,0
+Flask,3,dde,exact,edited,1,0,52372,0,0
+Flask,3,dde,descendants,edited,832,0,702198,0,0
+Flask,3,dde,exact,edited_child,1,0,122142,0,0
+Flask,3,dde,descendants,edited_child,25,0,132556,0,0
+Flask,3,dde,exact,dataset,1,0,77190,0,0
+Flask,3,dde,descendants,dataset,3046,0,2829254,0,0
+Flask,3,dewey,insert,head,0,832,23526700,528000,15
+Flask,3,dewey,delete,head,0,806,22625000,387100,15
+Flask,3,dewey,insert,head,0,832,31998400,898500,15
+Flask,3,dewey,delete,head,0,806,25119500,797600,15
+Flask,3,dewey,insert,middle,0,416,24295600,290300,15
+Flask,3,dewey,delete,middle,0,390,24727100,185000,15
+Flask,3,dewey,insert,middle,0,416,26048300,299200,15
+Flask,3,dewey,delete,middle,0,390,21745700,197800,15
+Flask,3,dewey,insert,tail,0,0,23373700,372000,15
+Flask,3,dewey,delete,tail,0,26,22275900,106000,15
+Flask,3,dewey,insert,tail,0,0,24441800,264800,15
+Flask,3,dewey,delete,tail,0,26,24962500,114300,15
+Flask,3,dewey,exact,record,1,0,103946,0,0
+Flask,3,dewey,descendants,record,99,0,89142,0,0
+Flask,3,dewey,exact,edited,1,0,51408,0,0
+Flask,3,dewey,descendants,edited,832,0,666638,0,0
+Flask,3,dewey,exact,edited_child,1,0,105690,0,0
+Flask,3,dewey,descendants,edited_child,25,0,121552,0,0
+Flask,3,dewey,exact,dataset,1,0,105440,0,0
+Flask,3,dewey,descendants,dataset,3046,0,2826388,0,0
+Flask,3,ordpath,insert,head,0,0,22660900,269200,15
+Flask,3,ordpath,delete,head,0,0,21019700,54800,15
+Flask,3,ordpath,insert,head,0,0,20352300,184100,15
+Flask,3,ordpath,delete,head,0,0,18860200,40300,15
+Flask,3,ordpath,insert,middle,0,0,19529100,155500,15
+Flask,3,ordpath,delete,middle,0,0,20327600,52900,15
+Flask,3,ordpath,insert,middle,0,0,20001300,156000,15
+Flask,3,ordpath,delete,middle,0,0,20039300,36500,15
+Flask,3,ordpath,insert,tail,0,0,22227500,157900,15
+Flask,3,ordpath,delete,tail,0,0,21080300,89200,15
+Flask,3,ordpath,insert,tail,0,0,22661500,330300,15
+Flask,3,ordpath,delete,tail,0,0,20805900,62400,15
+Flask,3,ordpath,exact,record,1,0,51662,0,0
+Flask,3,ordpath,descendants,record,99,0,89206,0,0
+Flask,3,ordpath,exact,edited,1,0,49680,0,0
+Flask,3,ordpath,descendants,edited,832,0,371602,0,0
+Flask,3,ordpath,exact,edited_child,1,0,50282,0,0
+Flask,3,ordpath,descendants,edited_child,25,0,60946,0,0
+Flask,3,ordpath,exact,dataset,1,0,81756,0,0
+Flask,3,ordpath,descendants,dataset,3046,0,1917008,0,0
+Flask,4,dde,insert,head,0,0,20564900,286200,15
+Flask,4,dde,delete,head,0,0,19303600,59200,15
+Flask,4,dde,insert,head,0,0,28870900,310600,15
+Flask,4,dde,delete,head,0,0,24247800,91000,15
+Flask,4,dde,insert,middle,0,0,18324500,212300,18
+Flask,4,dde,delete,middle,0,0,23828100,82900,18
+Flask,4,dde,insert,middle,0,0,20641500,268400,18
+Flask,4,dde,delete,middle,0,0,21720800,77300,18
+Flask,4,dde,insert,tail,0,0,22477600,184000,18
+Flask,4,dde,delete,tail,0,0,25244000,57600,18
+Flask,4,dde,insert,tail,0,0,22347900,190500,18
+Flask,4,dde,delete,tail,0,0,24691600,86700,18
+Flask,4,dde,exact,record,1,0,106254,0,0
+Flask,4,dde,descendants,record,99,0,183528,0,0
+Flask,4,dde,exact,edited,1,0,105318,0,0
+Flask,4,dde,descendants,edited,832,0,771048,0,0
+Flask,4,dde,exact,edited_child,1,0,105756,0,0
+Flask,4,dde,descendants,edited_child,25,0,124364,0,0
+Flask,4,dde,exact,dataset,1,0,78724,0,0
+Flask,4,dde,descendants,dataset,3046,0,2804496,0,0
+Flask,4,dewey,insert,head,0,832,25100500,1077100,15
+Flask,4,dewey,delete,head,0,806,21844700,362400,15
+Flask,4,dewey,insert,head,0,832,23278500,503800,15
+Flask,4,dewey,delete,head,0,806,23719400,559300,15
+Flask,4,dewey,insert,middle,0,416,22497700,367400,15
+Flask,4,dewey,delete,middle,0,390,20025100,287600,15
+Flask,4,dewey,insert,middle,0,416,21418900,394900,15
+Flask,4,dewey,delete,middle,0,390,20290500,198800,15
+Flask,4,dewey,insert,tail,0,0,26132700,350300,15
+Flask,4,dewey,delete,tail,0,26,19491800,81900,15
+Flask,4,dewey,insert,tail,0,0,22582900,298500,15
+Flask,4,dewey,delete,tail,0,26,21935900,79200,15
+Flask,4,dewey,exact,record,1,0,106926,0,0
+Flask,4,dewey,descendants,record,99,0,158488,0,0
+Flask,4,dewey,exact,edited,1,0,82842,0,0
+Flask,4,dewey,descendants,edited,832,0,860958,0,0
+Flask,4,dewey,exact,edited_child,1,0,108358,0,0
+Flask,4,dewey,descendants,edited_child,25,0,135672,0,0
+Flask,4,dewey,exact,dataset,1,0,106360,0,0
+Flask,4,dewey,descendants,dataset,3046,0,2877686,0,0
+Flask,4,ordpath,insert,head,0,0,18428100,173600,15
+Flask,4,ordpath,delete,head,0,0,21454600,45500,15
+Flask,4,ordpath,insert,head,0,0,24001100,146300,15
+Flask,4,ordpath,delete,head,0,0,19732500,91700,15
+Flask,4,ordpath,insert,middle,0,0,24869000,277000,15
+Flask,4,ordpath,delete,middle,0,0,20998800,45600,15
+Flask,4,ordpath,insert,middle,0,0,23150400,187900,15
+Flask,4,ordpath,delete,middle,0,0,22555200,79300,15
+Flask,4,ordpath,insert,tail,0,0,22790700,158500,15
+Flask,4,ordpath,delete,tail,0,0,21175700,43200,15
+Flask,4,ordpath,insert,tail,0,0,21741900,175200,15
+Flask,4,ordpath,delete,tail,0,0,20030300,55100,15
+Flask,4,ordpath,exact,record,1,0,50318,0,0
+Flask,4,ordpath,descendants,record,99,0,96832,0,0
+Flask,4,ordpath,exact,edited,1,0,50318,0,0
+Flask,4,ordpath,descendants,edited,832,0,366804,0,0
+Flask,4,ordpath,exact,edited_child,1,0,51450,0,0
+Flask,4,ordpath,descendants,edited_child,25,0,63304,0,0
+Flask,4,ordpath,exact,dataset,1,0,49540,0,0
+Flask,4,ordpath,descendants,dataset,3046,0,2800990,0,0
+Flask,5,dde,insert,head,0,0,16350100,168200,15
+Flask,5,dde,delete,head,0,0,21944000,56200,15
+Flask,5,dde,insert,head,0,0,23114900,258400,15
+Flask,5,dde,delete,head,0,0,16799900,53300,15
+Flask,5,dde,insert,middle,0,0,25957700,298200,18
+Flask,5,dde,delete,middle,0,0,24172100,52500,18
+Flask,5,dde,insert,middle,0,0,24892400,202400,18
+Flask,5,dde,delete,middle,0,0,21239700,81500,18
+Flask,5,dde,insert,tail,0,0,22116600,281100,18
+Flask,5,dde,delete,tail,0,0,20212600,42000,18
+Flask,5,dde,insert,tail,0,0,18129900,152600,18
+Flask,5,dde,delete,tail,0,0,22855800,49700,18
+Flask,5,dde,exact,record,1,0,137922,0,0
+Flask,5,dde,descendants,record,99,0,153768,0,0
+Flask,5,dde,exact,edited,1,0,74204,0,0
+Flask,5,dde,descendants,edited,832,0,893212,0,0
+Flask,5,dde,exact,edited_child,1,0,125364,0,0
+Flask,5,dde,descendants,edited_child,25,0,154026,0,0
+Flask,5,dde,exact,dataset,1,0,74454,0,0
+Flask,5,dde,descendants,dataset,3046,0,2634832,0,0
+Flask,5,dewey,insert,head,0,832,22371100,530900,15
+Flask,5,dewey,delete,head,0,806,23506600,407800,15
+Flask,5,dewey,insert,head,0,832,23808800,595100,15
+Flask,5,dewey,delete,head,0,806,25210900,691700,15
+Flask,5,dewey,insert,middle,0,416,30492200,579400,15
+Flask,5,dewey,delete,middle,0,390,25361300,387600,15
+Flask,5,dewey,insert,middle,0,416,27232500,640200,15
+Flask,5,dewey,delete,middle,0,390,24307900,242700,15
+Flask,5,dewey,insert,tail,0,0,22197000,159800,15
+Flask,5,dewey,delete,tail,0,26,20990200,74400,15
+Flask,5,dewey,insert,tail,0,0,19313700,153300,15
+Flask,5,dewey,delete,tail,0,26,19949300,83200,15
+Flask,5,dewey,exact,record,1,0,51130,0,0
+Flask,5,dewey,descendants,record,99,0,88386,0,0
+Flask,5,dewey,exact,edited,1,0,48728,0,0
+Flask,5,dewey,descendants,edited,832,0,372146,0,0
+Flask,5,dewey,exact,edited_child,1,0,51910,0,0
+Flask,5,dewey,descendants,edited_child,25,0,60692,0,0
+Flask,5,dewey,exact,dataset,1,0,50772,0,0
+Flask,5,dewey,descendants,dataset,3046,0,1808882,0,0
+Flask,5,ordpath,insert,head,0,0,20024100,175900,15
+Flask,5,ordpath,delete,head,0,0,20454300,37800,15
+Flask,5,ordpath,insert,head,0,0,18643800,171400,15
+Flask,5,ordpath,delete,head,0,0,21458700,63100,15
+Flask,5,ordpath,insert,middle,0,0,20214400,306700,15
+Flask,5,ordpath,delete,middle,0,0,23700300,68300,15
+Flask,5,ordpath,insert,middle,0,0,19851200,161300,15
+Flask,5,ordpath,delete,middle,0,0,21040000,32400,15
+Flask,5,ordpath,insert,tail,0,0,21850400,280200,15
+Flask,5,ordpath,delete,tail,0,0,18516600,43800,15
+Flask,5,ordpath,insert,tail,0,0,21738000,322100,15
+Flask,5,ordpath,delete,tail,0,0,23054400,82500,15
+Flask,5,ordpath,exact,record,1,0,109750,0,0
+Flask,5,ordpath,descendants,record,99,0,206424,0,0
+Flask,5,ordpath,exact,edited,1,0,84414,0,0
+Flask,5,ordpath,descendants,edited,832,0,914680,0,0
+Flask,5,ordpath,exact,edited_child,1,0,96752,0,0
+Flask,5,ordpath,descendants,edited_child,25,0,154078,0,0
+Flask,5,ordpath,exact,dataset,1,0,61264,0,0
+Flask,5,ordpath,descendants,dataset,3046,0,3164954,0,0
+Flask,6,dewey,insert,head,0,832,28152800,806200,15
+Flask,6,dewey,delete,head,0,806,28979200,3330300,15
+Flask,6,dewey,insert,head,0,832,23275900,531400,15
+Flask,6,dewey,delete,head,0,806,23041300,540500,15
+Flask,6,dewey,insert,middle,0,416,25503000,750900,15
+Flask,6,dewey,delete,middle,0,390,24237100,227600,15
+Flask,6,dewey,insert,middle,0,416,23116300,315600,15
+Flask,6,dewey,delete,middle,0,390,23305200,212600,15
+Flask,6,dewey,insert,tail,0,0,21208600,163500,15
+Flask,6,dewey,delete,tail,0,26,19351700,72900,15
+Flask,6,dewey,insert,tail,0,0,18904800,150500,15
+Flask,6,dewey,delete,tail,0,26,20160500,120700,15
+Flask,6,dewey,exact,record,1,0,71086,0,0
+Flask,6,dewey,descendants,record,99,0,90886,0,0
+Flask,6,dewey,exact,edited,1,0,52460,0,0
+Flask,6,dewey,descendants,edited,832,0,489886,0,0
+Flask,6,dewey,exact,edited_child,1,0,56894,0,0
+Flask,6,dewey,descendants,edited_child,25,0,68370,0,0
+Flask,6,dewey,exact,dataset,1,0,52024,0,0
+Flask,6,dewey,descendants,dataset,3046,0,3325892,0,0
+Flask,6,dde,insert,head,0,0,19611400,319700,15
+Flask,6,dde,delete,head,0,0,20047000,58600,15
+Flask,6,dde,insert,head,0,0,18268400,149700,15
+Flask,6,dde,delete,head,0,0,20006300,79200,15
+Flask,6,dde,insert,middle,0,0,29736000,310700,18
+Flask,6,dde,delete,middle,0,0,24480600,95700,18
+Flask,6,dde,insert,middle,0,0,25550500,277900,18
+Flask,6,dde,delete,middle,0,0,24362100,74300,18
+Flask,6,dde,insert,tail,0,0,18655900,157600,18
+Flask,6,dde,delete,tail,0,0,24243000,78600,18
+Flask,6,dde,insert,tail,0,0,24829200,185600,18
+Flask,6,dde,delete,tail,0,0,24526800,105000,18
+Flask,6,dde,exact,record,1,0,105990,0,0
+Flask,6,dde,descendants,record,99,0,184540,0,0
+Flask,6,dde,exact,edited,1,0,112946,0,0
+Flask,6,dde,descendants,edited,832,0,857186,0,0
+Flask,6,dde,exact,edited_child,1,0,73552,0,0
+Flask,6,dde,descendants,edited_child,25,0,115752,0,0
+Flask,6,dde,exact,dataset,1,0,137074,0,0
+Flask,6,dde,descendants,dataset,3046,0,2916778,0,0
+Flask,6,ordpath,insert,head,0,0,18865900,168100,15
+Flask,6,ordpath,delete,head,0,0,20011000,40900,15
+Flask,6,ordpath,insert,head,0,0,24550000,3153400,15
+Flask,6,ordpath,delete,head,0,0,23152600,69600,15
+Flask,6,ordpath,insert,middle,0,0,22161000,194000,15
+Flask,6,ordpath,delete,middle,0,0,20498600,47800,15
+Flask,6,ordpath,insert,middle,0,0,22282500,326400,15
+Flask,6,ordpath,delete,middle,0,0,22053800,59100,15
+Flask,6,ordpath,insert,tail,0,0,20846900,340000,15
+Flask,6,ordpath,delete,tail,0,0,20432800,46100,15
+Flask,6,ordpath,insert,tail,0,0,18949000,157200,15
+Flask,6,ordpath,delete,tail,0,0,23140900,58000,15
+Flask,6,ordpath,exact,record,1,0,52056,0,0
+Flask,6,ordpath,descendants,record,99,0,126616,0,0
+Flask,6,ordpath,exact,edited,1,0,53632,0,0
+Flask,6,ordpath,descendants,edited,832,0,567618,0,0
+Flask,6,ordpath,exact,edited_child,1,0,125998,0,0
+Flask,6,ordpath,descendants,edited_child,25,0,80268,0,0
+Flask,6,ordpath,exact,dataset,1,0,111698,0,0
+Flask,6,ordpath,descendants,dataset,3046,0,2465458,0,0
+NYC 311,0,ordpath,insert,head,0,0,17830800,168100,15
+NYC 311,0,ordpath,delete,head,0,0,23773600,53100,15
+NYC 311,0,ordpath,insert,head,0,0,20844100,165200,15
+NYC 311,0,ordpath,delete,head,0,0,21221600,85600,15
+NYC 311,0,ordpath,insert,middle,0,0,18917200,356300,15
+NYC 311,0,ordpath,delete,middle,0,0,24441000,106800,15
+NYC 311,0,ordpath,insert,middle,0,0,29387500,311000,15
+NYC 311,0,ordpath,delete,middle,0,0,26634900,74700,15
+NYC 311,0,ordpath,insert,tail,0,0,20269500,237700,15
+NYC 311,0,ordpath,delete,tail,0,0,25637500,86500,15
+NYC 311,0,ordpath,insert,tail,0,0,17352700,168600,15
+NYC 311,0,ordpath,delete,tail,0,0,23143400,61400,15
+NYC 311,0,ordpath,exact,record,1,0,138544,0,0
+NYC 311,0,ordpath,descendants,record,22,0,78956,0,0
+NYC 311,0,ordpath,exact,edited,1,0,112890,0,0
+NYC 311,0,ordpath,descendants,edited,832,0,796066,0,0
+NYC 311,0,ordpath,exact,edited_child,1,0,56250,0,0
+NYC 311,0,ordpath,descendants,edited_child,25,0,74432,0,0
+NYC 311,0,ordpath,exact,dataset,1,0,57376,0,0
+NYC 311,0,ordpath,descendants,dataset,6499,0,4769854,0,0
+NYC 311,0,dewey,insert,head,0,832,27445200,1015400,15
+NYC 311,0,dewey,delete,head,0,806,28332400,750900,15
+NYC 311,0,dewey,insert,head,0,832,23554200,944900,15
+NYC 311,0,dewey,delete,head,0,806,31334300,776200,15
+NYC 311,0,dewey,insert,middle,0,416,27146500,334000,15
+NYC 311,0,dewey,delete,middle,0,390,25219600,357900,15
+NYC 311,0,dewey,insert,middle,0,416,29703800,583000,15
+NYC 311,0,dewey,delete,middle,0,390,25737700,474900,15
+NYC 311,0,dewey,insert,tail,0,0,22404900,355400,15
+NYC 311,0,dewey,delete,tail,0,26,21182400,123700,15
+NYC 311,0,dewey,insert,tail,0,0,21716200,185500,15
+NYC 311,0,dewey,delete,tail,0,26,20691700,122400,15
+NYC 311,0,dewey,exact,record,1,0,51794,0,0
+NYC 311,0,dewey,descendants,record,22,0,58320,0,0
+NYC 311,0,dewey,exact,edited,1,0,118314,0,0
+NYC 311,0,dewey,descendants,edited,832,0,824738,0,0
+NYC 311,0,dewey,exact,edited_child,1,0,106640,0,0
+NYC 311,0,dewey,descendants,edited_child,25,0,123524,0,0
+NYC 311,0,dewey,exact,dataset,1,0,104426,0,0
+NYC 311,0,dewey,descendants,dataset,6499,0,6393402,0,0
+NYC 311,0,dde,insert,head,0,0,15558400,328800,15
+NYC 311,0,dde,delete,head,0,0,22637800,89700,15
+NYC 311,0,dde,insert,head,0,0,24334100,157900,15
+NYC 311,0,dde,delete,head,0,0,25499900,65300,15
+NYC 311,0,dde,insert,middle,0,0,24716700,339400,18
+NYC 311,0,dde,delete,middle,0,0,23711600,102400,18
+NYC 311,0,dde,insert,middle,0,0,31137800,307400,18
+NYC 311,0,dde,delete,middle,0,0,28087900,82800,18
+NYC 311,0,dde,insert,tail,0,0,21918300,202900,18
+NYC 311,0,dde,delete,tail,0,0,23868900,78000,18
+NYC 311,0,dde,insert,tail,0,0,25478700,159200,18
+NYC 311,0,dde,delete,tail,0,0,28352200,92500,18
+NYC 311,0,dde,exact,record,1,0,56106,0,0
+NYC 311,0,dde,descendants,record,22,0,60704,0,0
+NYC 311,0,dde,exact,edited,1,0,55018,0,0
+NYC 311,0,dde,descendants,edited,832,0,591950,0,0
+NYC 311,0,dde,exact,edited_child,1,0,55878,0,0
+NYC 311,0,dde,descendants,edited_child,25,0,61908,0,0
+NYC 311,0,dde,exact,dataset,1,0,54292,0,0
+NYC 311,0,dde,descendants,dataset,6499,0,5653574,0,0
+NYC 311,1,dewey,insert,head,0,832,27027800,1022200,15
+NYC 311,1,dewey,delete,head,0,806,25059800,926200,15
+NYC 311,1,dewey,insert,head,0,832,25901300,938500,15
+NYC 311,1,dewey,delete,head,0,806,30057900,605000,15
+NYC 311,1,dewey,insert,middle,0,416,28486000,554500,15
+NYC 311,1,dewey,delete,middle,0,390,23272100,224100,15
+NYC 311,1,dewey,insert,middle,0,416,22956900,588500,15
+NYC 311,1,dewey,delete,middle,0,390,22427300,212700,15
+NYC 311,1,dewey,insert,tail,0,0,20703700,163600,15
+NYC 311,1,dewey,delete,tail,0,26,22974700,112800,15
+NYC 311,1,dewey,insert,tail,0,0,23258500,177500,15
+NYC 311,1,dewey,delete,tail,0,26,21319500,68100,15
+NYC 311,1,dewey,exact,record,1,0,106974,0,0
+NYC 311,1,dewey,descendants,record,22,0,120938,0,0
+NYC 311,1,dewey,exact,edited,1,0,69196,0,0
+NYC 311,1,dewey,descendants,edited,832,0,367330,0,0
+NYC 311,1,dewey,exact,edited_child,1,0,51476,0,0
+NYC 311,1,dewey,descendants,edited_child,25,0,81032,0,0
+NYC 311,1,dewey,exact,dataset,1,0,52696,0,0
+NYC 311,1,dewey,descendants,dataset,6499,0,5663778,0,0
+NYC 311,1,ordpath,insert,head,0,0,25026600,343000,15
+NYC 311,1,ordpath,delete,head,0,0,26572700,98600,15
+NYC 311,1,ordpath,insert,head,0,0,25693500,286000,15
+NYC 311,1,ordpath,delete,head,0,0,25013600,77000,15
+NYC 311,1,ordpath,insert,middle,0,0,29568000,294900,15
+NYC 311,1,ordpath,delete,middle,0,0,20851200,48100,15
+NYC 311,1,ordpath,insert,middle,0,0,22174200,151200,15
+NYC 311,1,ordpath,delete,middle,0,0,22191100,53700,15
+NYC 311,1,ordpath,insert,tail,0,0,22572900,288100,15
+NYC 311,1,ordpath,delete,tail,0,0,24760900,85900,15
+NYC 311,1,ordpath,insert,tail,0,0,23272500,293500,15
+NYC 311,1,ordpath,delete,tail,0,0,23089200,49100,15
+NYC 311,1,ordpath,exact,record,1,0,53530,0,0
+NYC 311,1,ordpath,descendants,record,22,0,62304,0,0
+NYC 311,1,ordpath,exact,edited,1,0,52482,0,0
+NYC 311,1,ordpath,descendants,edited,832,0,709838,0,0
+NYC 311,1,ordpath,exact,edited_child,1,0,139512,0,0
+NYC 311,1,ordpath,descendants,edited_child,25,0,106082,0,0
+NYC 311,1,ordpath,exact,dataset,1,0,113440,0,0
+NYC 311,1,ordpath,descendants,dataset,6499,0,6021692,0,0
+NYC 311,1,dde,insert,head,0,0,19256300,161900,15
+NYC 311,1,dde,delete,head,0,0,21073800,71100,15
+NYC 311,1,dde,insert,head,0,0,23866500,155600,15
+NYC 311,1,dde,delete,head,0,0,23688800,70800,15
+NYC 311,1,dde,insert,middle,0,0,22916900,204800,18
+NYC 311,1,dde,delete,middle,0,0,22981700,68700,18
+NYC 311,1,dde,insert,middle,0,0,20871200,198700,18
+NYC 311,1,dde,delete,middle,0,0,23982700,88100,18
+NYC 311,1,dde,insert,tail,0,0,18506900,187300,18
+NYC 311,1,dde,delete,tail,0,0,26156500,72000,18
+NYC 311,1,dde,insert,tail,0,0,19933800,299600,18
+NYC 311,1,dde,delete,tail,0,0,20346200,98500,18
+NYC 311,1,dde,exact,record,1,0,107568,0,0
+NYC 311,1,dde,descendants,record,22,0,119554,0,0
+NYC 311,1,dde,exact,edited,1,0,109244,0,0
+NYC 311,1,dde,descendants,edited,832,0,763866,0,0
+NYC 311,1,dde,exact,edited_child,1,0,59490,0,0
+NYC 311,1,dde,descendants,edited_child,25,0,132042,0,0
+NYC 311,1,dde,exact,dataset,1,0,117892,0,0
+NYC 311,1,dde,descendants,dataset,6499,0,4606982,0,0
+NYC 311,2,dde,insert,head,0,0,16560300,331100,15
+NYC 311,2,dde,delete,head,0,0,24164700,92700,15
+NYC 311,2,dde,insert,head,0,0,20559800,264200,15
+NYC 311,2,dde,delete,head,0,0,25923800,89300,15
+NYC 311,2,dde,insert,middle,0,0,26189300,305100,18
+NYC 311,2,dde,delete,middle,0,0,26743400,78300,18
+NYC 311,2,dde,insert,middle,0,0,32739900,366200,18
+NYC 311,2,dde,delete,middle,0,0,26423100,77300,18
+NYC 311,2,dde,insert,tail,0,0,28392600,185200,18
+NYC 311,2,dde,delete,tail,0,0,25614600,69300,18
+NYC 311,2,dde,insert,tail,0,0,23127100,195600,18
+NYC 311,2,dde,delete,tail,0,0,21781100,59000,18
+NYC 311,2,dde,exact,record,1,0,107664,0,0
+NYC 311,2,dde,descendants,record,22,0,124034,0,0
+NYC 311,2,dde,exact,edited,1,0,106692,0,0
+NYC 311,2,dde,descendants,edited,832,0,721556,0,0
+NYC 311,2,dde,exact,edited_child,1,0,84988,0,0
+NYC 311,2,dde,descendants,edited_child,25,0,140632,0,0
+NYC 311,2,dde,exact,dataset,1,0,68188,0,0
+NYC 311,2,dde,descendants,dataset,6499,0,6131946,0,0
+NYC 311,2,dewey,insert,head,0,832,23257500,429000,15
+NYC 311,2,dewey,delete,head,0,806,30949300,458300,15
+NYC 311,2,dewey,insert,head,0,832,30443900,449600,15
+NYC 311,2,dewey,delete,head,0,806,25839600,1091500,15
+NYC 311,2,dewey,insert,middle,0,416,24218200,320000,15
+NYC 311,2,dewey,delete,middle,0,390,26789100,346600,15
+NYC 311,2,dewey,insert,middle,0,416,23683400,537900,15
+NYC 311,2,dewey,delete,middle,0,390,24070600,189700,15
+NYC 311,2,dewey,insert,tail,0,0,21922300,165900,15
+NYC 311,2,dewey,delete,tail,0,26,22123200,61000,15
+NYC 311,2,dewey,insert,tail,0,0,21364100,149200,15
+NYC 311,2,dewey,delete,tail,0,26,26221500,97300,15
+NYC 311,2,dewey,exact,record,1,0,67584,0,0
+NYC 311,2,dewey,descendants,record,22,0,100962,0,0
+NYC 311,2,dewey,exact,edited,1,0,135020,0,0
+NYC 311,2,dewey,descendants,edited,832,0,1008280,0,0
+NYC 311,2,dewey,exact,edited_child,1,0,108308,0,0
+NYC 311,2,dewey,descendants,edited_child,25,0,135468,0,0
+NYC 311,2,dewey,exact,dataset,1,0,107130,0,0
+NYC 311,2,dewey,descendants,dataset,6499,0,6246216,0,0
+NYC 311,2,ordpath,insert,head,0,0,19874400,166300,15
+NYC 311,2,ordpath,delete,head,0,0,24117800,79500,15
+NYC 311,2,ordpath,insert,head,0,0,24604400,156300,15
+NYC 311,2,ordpath,delete,head,0,0,18428700,64800,15
+NYC 311,2,ordpath,insert,middle,0,0,22853600,324300,15
+NYC 311,2,ordpath,delete,middle,0,0,19749600,66400,15
+NYC 311,2,ordpath,insert,middle,0,0,24657900,289000,15
+NYC 311,2,ordpath,delete,middle,0,0,22754000,45500,15
+NYC 311,2,ordpath,insert,tail,0,0,27284600,328200,15
+NYC 311,2,ordpath,delete,tail,0,0,23970200,45000,15
+NYC 311,2,ordpath,insert,tail,0,0,19548300,170200,15
+NYC 311,2,ordpath,delete,tail,0,0,25812000,73200,15
+NYC 311,2,ordpath,exact,record,1,0,136982,0,0
+NYC 311,2,ordpath,descendants,record,22,0,140814,0,0
+NYC 311,2,ordpath,exact,edited,1,0,105024,0,0
+NYC 311,2,ordpath,descendants,edited,832,0,947354,0,0
+NYC 311,2,ordpath,exact,edited_child,1,0,107402,0,0
+NYC 311,2,ordpath,descendants,edited_child,25,0,127178,0,0
+NYC 311,2,ordpath,exact,dataset,1,0,104202,0,0
+NYC 311,2,ordpath,descendants,dataset,6499,0,4360882,0,0
+NYC 311,3,dewey,insert,head,0,832,28689400,786900,15
+NYC 311,3,dewey,delete,head,0,806,32035200,809600,15
+NYC 311,3,dewey,insert,head,0,832,24116400,1090100,15
+NYC 311,3,dewey,delete,head,0,806,32442000,814000,15
+NYC 311,3,dewey,insert,middle,0,416,24602500,373000,15
+NYC 311,3,dewey,delete,middle,0,390,24771400,547900,15
+NYC 311,3,dewey,insert,middle,0,416,32195300,659700,15
+NYC 311,3,dewey,delete,middle,0,390,22812800,195000,15
+NYC 311,3,dewey,insert,tail,0,0,26542500,271100,15
+NYC 311,3,dewey,delete,tail,0,26,22973700,67500,15
+NYC 311,3,dewey,insert,tail,0,0,19722700,182100,15
+NYC 311,3,dewey,delete,tail,0,26,24063300,109200,15
+NYC 311,3,dewey,exact,record,1,0,53970,0,0
+NYC 311,3,dewey,descendants,record,22,0,59108,0,0
+NYC 311,3,dewey,exact,edited,1,0,57298,0,0
+NYC 311,3,dewey,descendants,edited,832,0,548278,0,0
+NYC 311,3,dewey,exact,edited_child,1,0,55832,0,0
+NYC 311,3,dewey,descendants,edited_child,25,0,89652,0,0
+NYC 311,3,dewey,exact,dataset,1,0,107518,0,0
+NYC 311,3,dewey,descendants,dataset,6499,0,5441166,0,0
+NYC 311,3,dde,insert,head,0,0,14936800,168600,15
+NYC 311,3,dde,delete,head,0,0,22135000,58500,15
+NYC 311,3,dde,insert,head,0,0,22703500,260000,15
+NYC 311,3,dde,delete,head,0,0,24152700,53400,15
+NYC 311,3,dde,insert,middle,0,0,29973400,166400,18
+NYC 311,3,dde,delete,middle,0,0,31440500,73300,18
+NYC 311,3,dde,insert,middle,0,0,21944800,200100,18
+NYC 311,3,dde,delete,middle,0,0,19449400,92800,18
+NYC 311,3,dde,insert,tail,0,0,23418800,332800,18
+NYC 311,3,dde,delete,tail,0,0,18722200,71200,18
+NYC 311,3,dde,insert,tail,0,0,18967100,160500,18
+NYC 311,3,dde,delete,tail,0,0,30970100,90400,18
+NYC 311,3,dde,exact,record,1,0,65792,0,0
+NYC 311,3,dde,descendants,record,22,0,72066,0,0
+NYC 311,3,dde,exact,edited,1,0,56588,0,0
+NYC 311,3,dde,descendants,edited,832,0,370322,0,0
+NYC 311,3,dde,exact,edited_child,1,0,49454,0,0
+NYC 311,3,dde,descendants,edited_child,25,0,60496,0,0
+NYC 311,3,dde,exact,dataset,1,0,51838,0,0
+NYC 311,3,dde,descendants,dataset,6499,0,6472992,0,0
+NYC 311,3,ordpath,insert,head,0,0,17001500,212300,15
+NYC 311,3,ordpath,delete,head,0,0,18521600,39100,15
+NYC 311,3,ordpath,insert,head,0,0,24832400,381900,15
+NYC 311,3,ordpath,delete,head,0,0,22743900,55400,15
+NYC 311,3,ordpath,insert,middle,0,0,22152200,178600,15
+NYC 311,3,ordpath,delete,middle,0,0,18081900,64500,15
+NYC 311,3,ordpath,insert,middle,0,0,23660300,197300,15
+NYC 311,3,ordpath,delete,middle,0,0,18996600,67600,15
+NYC 311,3,ordpath,insert,tail,0,0,27296500,324000,15
+NYC 311,3,ordpath,delete,tail,0,0,26720500,87200,15
+NYC 311,3,ordpath,insert,tail,0,0,20721600,152900,15
+NYC 311,3,ordpath,delete,tail,0,0,20405900,47400,15
+NYC 311,3,ordpath,exact,record,1,0,51418,0,0
+NYC 311,3,ordpath,descendants,record,22,0,58154,0,0
+NYC 311,3,ordpath,exact,edited,1,0,50726,0,0
+NYC 311,3,ordpath,descendants,edited,832,0,394632,0,0
+NYC 311,3,ordpath,exact,edited_child,1,0,92674,0,0
+NYC 311,3,ordpath,descendants,edited_child,25,0,150050,0,0
+NYC 311,3,ordpath,exact,dataset,1,0,109516,0,0
+NYC 311,3,ordpath,descendants,dataset,6499,0,5738032,0,0
+NYC 311,4,dde,insert,head,0,0,21030800,345100,15
+NYC 311,4,dde,delete,head,0,0,28921500,76900,15
+NYC 311,4,dde,insert,head,0,0,21169600,157600,15
+NYC 311,4,dde,delete,head,0,0,18326900,88000,15
+NYC 311,4,dde,insert,middle,0,0,21464900,211300,18
+NYC 311,4,dde,delete,middle,0,0,26300600,45900,18
+NYC 311,4,dde,insert,middle,0,0,20290800,184600,18
+NYC 311,4,dde,delete,middle,0,0,27651800,96300,18
+NYC 311,4,dde,insert,tail,0,0,25999200,314800,18
+NYC 311,4,dde,delete,tail,0,0,17240700,72400,18
+NYC 311,4,dde,insert,tail,0,0,20965600,316000,18
+NYC 311,4,dde,delete,tail,0,0,26114100,54300,18
+NYC 311,4,dde,exact,record,1,0,52528,0,0
+NYC 311,4,dde,descendants,record,22,0,63636,0,0
+NYC 311,4,dde,exact,edited,1,0,51418,0,0
+NYC 311,4,dde,descendants,edited,832,0,475710,0,0
+NYC 311,4,dde,exact,edited_child,1,0,53044,0,0
+NYC 311,4,dde,descendants,edited_child,25,0,65122,0,0
+NYC 311,4,dde,exact,dataset,1,0,58642,0,0
+NYC 311,4,dde,descendants,dataset,6499,0,5180646,0,0
+NYC 311,4,dewey,insert,head,0,832,23173000,521500,15
+NYC 311,4,dewey,delete,head,0,806,31172700,3431000,15
+NYC 311,4,dewey,insert,head,0,832,31404000,855800,15
+NYC 311,4,dewey,delete,head,0,806,31436100,773800,15
+NYC 311,4,dewey,insert,middle,0,416,30279900,588500,15
+NYC 311,4,dewey,delete,middle,0,390,22870700,212600,15
+NYC 311,4,dewey,insert,middle,0,416,28737100,534700,15
+NYC 311,4,dewey,delete,middle,0,390,23404500,185500,15
+NYC 311,4,dewey,insert,tail,0,0,26584200,304100,15
+NYC 311,4,dewey,delete,tail,0,26,25566400,132600,15
+NYC 311,4,dewey,insert,tail,0,0,25146400,308400,15
+NYC 311,4,dewey,delete,tail,0,26,23931600,67600,15
+NYC 311,4,dewey,exact,record,1,0,62492,0,0
+NYC 311,4,dewey,descendants,record,22,0,63080,0,0
+NYC 311,4,dewey,exact,edited,1,0,58560,0,0
+NYC 311,4,dewey,descendants,edited,832,0,463232,0,0
+NYC 311,4,dewey,exact,edited_child,1,0,113688,0,0
+NYC 311,4,dewey,descendants,edited_child,25,0,109674,0,0
+NYC 311,4,dewey,exact,dataset,1,0,88178,0,0
+NYC 311,4,dewey,descendants,dataset,6499,0,6420168,0,0
+NYC 311,4,ordpath,insert,head,0,0,21261300,290300,15
+NYC 311,4,ordpath,delete,head,0,0,22946800,43800,15
+NYC 311,4,ordpath,insert,head,0,0,21008900,178800,15
+NYC 311,4,ordpath,delete,head,0,0,19654400,63800,15
+NYC 311,4,ordpath,insert,middle,0,0,26615300,267100,15
+NYC 311,4,ordpath,delete,middle,0,0,18593600,61600,15
+NYC 311,4,ordpath,insert,middle,0,0,25242300,176000,15
+NYC 311,4,ordpath,delete,middle,0,0,23949800,68200,15
+NYC 311,4,ordpath,insert,tail,0,0,25321200,461100,15
+NYC 311,4,ordpath,delete,tail,0,0,21247700,46100,15
+NYC 311,4,ordpath,insert,tail,0,0,24280100,327600,15
+NYC 311,4,ordpath,delete,tail,0,0,26125500,102500,15
+NYC 311,4,ordpath,exact,record,1,0,106838,0,0
+NYC 311,4,ordpath,descendants,record,22,0,120820,0,0
+NYC 311,4,ordpath,exact,edited,1,0,106798,0,0
+NYC 311,4,ordpath,descendants,edited,832,0,841546,0,0
+NYC 311,4,ordpath,exact,edited_child,1,0,154066,0,0
+NYC 311,4,ordpath,descendants,edited_child,25,0,172858,0,0
+NYC 311,4,ordpath,exact,dataset,1,0,142228,0,0
+NYC 311,4,ordpath,descendants,dataset,6499,0,6699938,0,0
+NYC 311,5,dde,insert,head,0,0,16758500,167500,15
+NYC 311,5,dde,delete,head,0,0,29794500,61700,15
+NYC 311,5,dde,insert,head,0,0,27190200,264700,15
+NYC 311,5,dde,delete,head,0,0,23853000,86200,15
+NYC 311,5,dde,insert,middle,0,0,26484000,346600,18
+NYC 311,5,dde,delete,middle,0,0,24868600,106100,18
+NYC 311,5,dde,insert,middle,0,0,23090900,159400,18
+NYC 311,5,dde,delete,middle,0,0,27373600,183900,18
+NYC 311,5,dde,insert,tail,0,0,26181400,198400,18
+NYC 311,5,dde,delete,tail,0,0,22463200,113700,18
+NYC 311,5,dde,insert,tail,0,0,22620900,182400,18
+NYC 311,5,dde,delete,tail,0,0,18194300,31200,18
+NYC 311,5,dde,exact,record,1,0,52348,0,0
+NYC 311,5,dde,descendants,record,22,0,61978,0,0
+NYC 311,5,dde,exact,edited,1,0,54226,0,0
+NYC 311,5,dde,descendants,edited,832,0,455538,0,0
+NYC 311,5,dde,exact,edited_child,1,0,33670,0,0
+NYC 311,5,dde,descendants,edited_child,25,0,71748,0,0
+NYC 311,5,dde,exact,dataset,1,0,28912,0,0
+NYC 311,5,dde,descendants,dataset,6499,0,6104128,0,0
+NYC 311,5,ordpath,insert,head,0,0,25719700,196800,15
+NYC 311,5,ordpath,delete,head,0,0,23653700,37400,15
+NYC 311,5,ordpath,insert,head,0,0,18421900,173300,15
+NYC 311,5,ordpath,delete,head,0,0,20535800,56300,15
+NYC 311,5,ordpath,insert,middle,0,0,27091000,177100,15
+NYC 311,5,ordpath,delete,middle,0,0,23843000,66900,15
+NYC 311,5,ordpath,insert,middle,0,0,22720300,289100,15
+NYC 311,5,ordpath,delete,middle,0,0,21472400,50500,15
+NYC 311,5,ordpath,insert,tail,0,0,21166100,153000,15
+NYC 311,5,ordpath,delete,tail,0,0,18666000,69800,15
+NYC 311,5,ordpath,insert,tail,0,0,24342900,294500,15
+NYC 311,5,ordpath,delete,tail,0,0,20153800,57000,15
+NYC 311,5,ordpath,exact,record,1,0,74964,0,0
+NYC 311,5,ordpath,descendants,record,22,0,89000,0,0
+NYC 311,5,ordpath,exact,edited,1,0,110274,0,0
+NYC 311,5,ordpath,descendants,edited,832,0,813508,0,0
+NYC 311,5,ordpath,exact,edited_child,1,0,107522,0,0
+NYC 311,5,ordpath,descendants,edited_child,25,0,132866,0,0
+NYC 311,5,ordpath,exact,dataset,1,0,106894,0,0
+NYC 311,5,ordpath,descendants,dataset,6499,0,4735506,0,0
+NYC 311,5,dewey,insert,head,0,832,23559200,1009800,15
+NYC 311,5,dewey,delete,head,0,806,30964100,443100,15
+NYC 311,5,dewey,insert,head,0,832,24110700,1164700,15
+NYC 311,5,dewey,delete,head,0,806,30937800,985600,15
+NYC 311,5,dewey,insert,middle,0,416,25396500,342700,15
+NYC 311,5,dewey,delete,middle,0,390,20596200,440100,15
+NYC 311,5,dewey,insert,middle,0,416,27545400,382800,15
+NYC 311,5,dewey,delete,middle,0,390,19955900,221100,15
+NYC 311,5,dewey,insert,tail,0,0,29281200,368100,15
+NYC 311,5,dewey,delete,tail,0,26,28463400,140800,15
+NYC 311,5,dewey,insert,tail,0,0,25062800,295200,15
+NYC 311,5,dewey,delete,tail,0,26,21618700,76800,15
+NYC 311,5,dewey,exact,record,1,0,71508,0,0
+NYC 311,5,dewey,descendants,record,22,0,96918,0,0
+NYC 311,5,dewey,exact,edited,1,0,76406,0,0
+NYC 311,5,dewey,descendants,edited,832,0,932430,0,0
+NYC 311,5,dewey,exact,edited_child,1,0,63988,0,0
+NYC 311,5,dewey,descendants,edited_child,25,0,129714,0,0
+NYC 311,5,dewey,exact,dataset,1,0,109388,0,0
+NYC 311,5,dewey,descendants,dataset,6499,0,6198972,0,0
+NYC 311,6,dde,insert,head,0,0,18894300,169400,15
+NYC 311,6,dde,delete,head,0,0,23266500,82800,15
+NYC 311,6,dde,insert,head,0,0,17025700,272200,15
+NYC 311,6,dde,delete,head,0,0,16157800,74800,15
+NYC 311,6,dde,insert,middle,0,0,25520600,162800,18
+NYC 311,6,dde,delete,middle,0,0,23144500,132900,18
+NYC 311,6,dde,insert,middle,0,0,20276900,189800,18
+NYC 311,6,dde,delete,middle,0,0,23386700,50200,18
+NYC 311,6,dde,insert,tail,0,0,18482700,114400,18
+NYC 311,6,dde,delete,tail,0,0,24959100,54900,18
+NYC 311,6,dde,insert,tail,0,0,17752000,154000,18
+NYC 311,6,dde,delete,tail,0,0,16938600,33900,18
+NYC 311,6,dde,exact,record,1,0,60938,0,0
+NYC 311,6,dde,descendants,record,22,0,60856,0,0
+NYC 311,6,dde,exact,edited,1,0,52976,0,0
+NYC 311,6,dde,descendants,edited,832,0,494222,0,0
+NYC 311,6,dde,exact,edited_child,1,0,56750,0,0
+NYC 311,6,dde,descendants,edited_child,25,0,90748,0,0
+NYC 311,6,dde,exact,dataset,1,0,54982,0,0
+NYC 311,6,dde,descendants,dataset,6499,0,4478970,0,0
+NYC 311,6,dewey,insert,head,0,832,24381000,998700,15
+NYC 311,6,dewey,delete,head,0,806,24147700,430400,15
+NYC 311,6,dewey,insert,head,0,832,25471500,922000,15
+NYC 311,6,dewey,delete,head,0,806,30088000,475300,15
+NYC 311,6,dewey,insert,middle,0,416,24541500,519000,15
+NYC 311,6,dewey,delete,middle,0,390,26581100,347300,15
+NYC 311,6,dewey,insert,middle,0,416,22577500,301200,15
+NYC 311,6,dewey,delete,middle,0,390,28458000,268600,15
+NYC 311,6,dewey,insert,tail,0,0,18295800,119700,15
+NYC 311,6,dewey,delete,tail,0,26,23035800,120800,15
+NYC 311,6,dewey,insert,tail,0,0,26214800,277100,15
+NYC 311,6,dewey,delete,tail,0,26,21820200,81300,15
+NYC 311,6,dewey,exact,record,1,0,50826,0,0
+NYC 311,6,dewey,descendants,record,22,0,57668,0,0
+NYC 311,6,dewey,exact,edited,1,0,51914,0,0
+NYC 311,6,dewey,descendants,edited,832,0,365722,0,0
+NYC 311,6,dewey,exact,edited_child,1,0,52124,0,0
+NYC 311,6,dewey,descendants,edited_child,25,0,62546,0,0
+NYC 311,6,dewey,exact,dataset,1,0,50802,0,0
+NYC 311,6,dewey,descendants,dataset,6499,0,4309280,0,0
+NYC 311,6,ordpath,insert,head,0,0,21018800,308800,15
+NYC 311,6,ordpath,delete,head,0,0,12722000,39000,15
+NYC 311,6,ordpath,insert,head,0,0,16490100,270300,15
+NYC 311,6,ordpath,delete,head,0,0,18003200,31600,15
+NYC 311,6,ordpath,insert,middle,0,0,26314700,376300,15
+NYC 311,6,ordpath,delete,middle,0,0,22911700,51400,15
+NYC 311,6,ordpath,insert,middle,0,0,23096500,173000,15
+NYC 311,6,ordpath,delete,middle,0,0,21252100,79700,15
+NYC 311,6,ordpath,insert,tail,0,0,20789400,295700,15
+NYC 311,6,ordpath,delete,tail,0,0,21795000,42700,15
+NYC 311,6,ordpath,insert,tail,0,0,23918200,338400,15
+NYC 311,6,ordpath,delete,tail,0,0,22069200,57700,15
+NYC 311,6,ordpath,exact,record,1,0,74898,0,0
+NYC 311,6,ordpath,descendants,record,22,0,129338,0,0
+NYC 311,6,ordpath,exact,edited,1,0,106814,0,0
+NYC 311,6,ordpath,descendants,edited,832,0,678896,0,0
+NYC 311,6,ordpath,exact,edited_child,1,0,61672,0,0
+NYC 311,6,ordpath,descendants,edited_child,25,0,68962,0,0
+NYC 311,6,ordpath,exact,dataset,1,0,61122,0,0
+NYC 311,6,ordpath,descendants,dataset,6499,0,4171658,0,0

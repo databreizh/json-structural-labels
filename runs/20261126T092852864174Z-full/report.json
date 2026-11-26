@@ -1,0 +1,100 @@
+{
+  "profile": "full",
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "sqlite": "3.50.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "jobs": {
+    "flask_sweep": {
+      "rows": 2100,
+      "status": "validated",
+      "elapsed_seconds": 342.834
+    },
+    "nyc_sweep": {
+      "rows": 1350,
+      "status": "validated",
+      "elapsed_seconds": 300.592
+    },
+    "synthetic": {
+      "rows": 2400,
+      "status": "validated",
+      "elapsed_seconds": 65.247
+    },
+    "global": {
+      "rows": 540,
+      "status": "validated",
+      "elapsed_seconds": 162.084
+    },
+    "local": {
+      "rows": 2430,
+      "status": "validated",
+      "elapsed_seconds": 612.28
+    },
+    "read_write": {
+      "rows": 840,
+      "status": "validated",
+      "elapsed_seconds": 60.825
+    },
+    "scale": {
+      "rows": 432,
+      "status": "validated",
+      "elapsed_seconds": 66.063
+    },
+    "objects": {
+      "rows": 360,
+      "status": "validated",
+      "elapsed_seconds": 209.637
+    },
+    "profile": {
+      "rows": 18,
+      "status": "validated",
+      "elapsed_seconds": 19.996
+    }
+  },
+  "status": "validated",
+  "input_sha256": {
+    "nyc311_200.json": "b536cec331eb7ef75cf442f8ace28e031cf5cb14f58817f8f20e81cb54956f36",
+    "github_issues.json": "87ca6b6be34061d7f40eecfdb504305511106b0e507455066144fd5fde6b5b85"
+  },
+  "source_sha256": {
+    "experiments/flask_sweep/additional_schemes.py": "267311a3e07985bca7341bb595dbf781a9d51c32610343f3680ea0f8caad26b2",
+    "experiments/flask_sweep/benchmark_index.py": "a5e08b40b35fcfb1ef3573d8ec3e9da182a794b260c9ad32b0a311e8e1aa56fa",
+    "experiments/flask_sweep/labeling.py": "774956b433de833c83231f1fbb0f99f65cd310d0a4ad55c9e2e7732d7b197fd1",
+    "experiments/flask_sweep/summarize.py": "ff04a1421105f922ea78fad1908e29d63d5f9cb5c80bf157c20ca6d6a27a3bd5",
+    "experiments/flask_sweep/sweep.py": "a7300ac2bca4688827c64a350ca958a02316deb0d22705ffd531dfad621ab23c",
+    "experiments/global/additional_schemes.py": "267311a3e07985bca7341bb595dbf781a9d51c32610343f3680ea0f8caad26b2",
+    "experiments/global/analyze.py": "441ab4eba54b7148d225c5c60221d1ee052917c9f10de3d596447402daeceeb3",
+    "experiments/global/benchmark_index.py": "a5e08b40b35fcfb1ef3573d8ec3e9da182a794b260c9ad32b0a311e8e1aa56fa",
+    "experiments/global/compare.py": "e80c1d9ca4afcd74eb238fa862de589bb3ad0a9523b783ceb3981b067758f5d8",
+    "experiments/global/labeling.py": "774956b433de833c83231f1fbb0f99f65cd310d0a4ad55c9e2e7732d7b197fd1",
+    "experiments/global/run.py": "2e39d2f03bf7a007503c1bb38d28e491011173d8d05c32d33c4f51c2a9eccdd9",
+    "experiments/local/additional_schemes.py": "267311a3e07985bca7341bb595dbf781a9d51c32610343f3680ea0f8caad26b2",
+    "experiments/local/benchmark_index.py": "a5e08b40b35fcfb1ef3573d8ec3e9da182a794b260c9ad32b0a311e8e1aa56fa",
+    "experiments/local/labeling.py": "774956b433de833c83231f1fbb0f99f65cd310d0a4ad55c9e2e7732d7b197fd1",
+    "experiments/local/local.py": "9027842f4cd67635c76f2db9ed1fe5350b7252fe174bf3e145742b7e5f2ef35c",
+    "experiments/local/run.py": "2e39d2f03bf7a007503c1bb38d28e491011173d8d05c32d33c4f51c2a9eccdd9",
+    "experiments/local/summarize.py": "146f734c4cc0f6ae4ac28124c16cbafddfa723f47c3349242781a6fc02621fbc",
+    "experiments/nyc_sweep/additional_schemes.py": "267311a3e07985bca7341bb595dbf781a9d51c32610343f3680ea0f8caad26b2",
+    "experiments/nyc_sweep/benchmark_index.py": "a5e08b40b35fcfb1ef3573d8ec3e9da182a794b260c9ad32b0a311e8e1aa56fa",
+    "experiments/nyc_sweep/labeling.py": "774956b433de833c83231f1fbb0f99f65cd310d0a4ad55c9e2e7732d7b197fd1",
+    "experiments/nyc_sweep/summarize.py": "ee0279c786dcb8da56af6a5b16ef15b4c3fa95f80657e6922452379cf1188605",
+    "experiments/nyc_sweep/sweep.py": "ecee043f1ef29a2da8a98fb9e21135c9f0900755ec5fa7b6e51a89b300aae580",
+    "experiments/objects/analyze_objects.py": "6927f4fb904ebe516ba74b213197f938d81d06076762e3f2a6febefd4bc8c85c",
+    "experiments/objects/objects.py": "abaf544a2d0793a7ade00268af6cf56aa0d3b49e5ec2017bb26df43f4c38b4bd",
+    "experiments/objects/profile_delta.py": "af8ca316be3e17990ffcd837efbd640c82fc6c63afb8a9f934ea86e14472bba8",
+    "experiments/read_write/additional_schemes.py": "267311a3e07985bca7341bb595dbf781a9d51c32610343f3680ea0f8caad26b2",
+    "experiments/read_write/benchmark_index.py": "a5e08b40b35fcfb1ef3573d8ec3e9da182a794b260c9ad32b0a311e8e1aa56fa",
+    "experiments/read_write/labeling.py": "774956b433de833c83231f1fbb0f99f65cd310d0a4ad55c9e2e7732d7b197fd1",
+    "experiments/read_write/local.py": "9027842f4cd67635c76f2db9ed1fe5350b7252fe174bf3e145742b7e5f2ef35c",
+    "experiments/read_write/mixed.py": "345fbc70de609bcfe1d8584f22f3601c052c6d2b328ee96a5ab7dc1c4e9f3dd0",
+    "experiments/read_write/run.py": "2e39d2f03bf7a007503c1bb38d28e491011173d8d05c32d33c4f51c2a9eccdd9",
+    "experiments/read_write/summarize_mixed.py": "37485375ea3fa3a95c2e4d72f40f367243091e7445d8896b47c364979bcf48de",
+    "experiments/scale/analyze_scale.py": "61d68b58e1a5f294df524cf3c5ff03981f3f79882b0b19372bd585dc33cce237",
+    "experiments/scale/scale.py": "a2df2027df4c0bdb16bee4ec64c9d7edef77ceaa3f6c33b093b22b375a9eab7c",
+    "experiments/synthetic/additional_schemes.py": "267311a3e07985bca7341bb595dbf781a9d51c32610343f3680ea0f8caad26b2",
+    "experiments/synthetic/benchmark_index.py": "a5e08b40b35fcfb1ef3573d8ec3e9da182a794b260c9ad32b0a311e8e1aa56fa",
+    "experiments/synthetic/labeling.py": "774956b433de833c83231f1fbb0f99f65cd310d0a4ad55c9e2e7732d7b197fd1",
+    "experiments/synthetic/synthetic.py": "76104e51af621e4c4f457a4986744e5f965652c4220a9d9636beec5acf0b7935"
+  }
+}

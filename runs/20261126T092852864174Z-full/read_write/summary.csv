@@ -1,0 +1,85 @@
+corpus,scheme,operation,target,n,returned,rewrites_median,total_us_median,key_bytes_max
+Flask,dde,delete,head,14,0.0,0.0,21435.65,15
+Flask,dde,delete,middle,14,0.0,0.0,22094.15,18
+Flask,dde,delete,tail,14,0.0,0.0,24069.75,18
+Flask,dde,descendants,dataset,7,3046,0,2664.142,0
+Flask,dde,descendants,edited,7,832,0,771.048,0
+Flask,dde,descendants,edited_child,7,25,0,124.364,0
+Flask,dde,descendants,record,7,99,0,153.768,0
+Flask,dde,exact,dataset,7,1,0,77.858,0
+Flask,dde,exact,edited,7,1,0,74.204,0
+Flask,dde,exact,edited_child,7,1,0,105.756,0
+Flask,dde,exact,record,7,1,0,105.99,0
+Flask,dde,insert,head,14,0.0,0.0,20874.4,15
+Flask,dde,insert,middle,14,0.0,0.0,23919.15,18
+Flask,dde,insert,tail,14,0.0,0.0,21852.85,18
+Flask,dewey,delete,head,14,0.0,806.0,24175.2,15
+Flask,dewey,delete,middle,14,0.0,390.0,22718.4,15
+Flask,dewey,delete,tail,14,0.0,26.0,20575.35,15
+Flask,dewey,descendants,dataset,7,3046,0,2826.388,0
+Flask,dewey,descendants,edited,7,832,0,560.224,0
+Flask,dewey,descendants,edited_child,7,25,0,69.818,0
+Flask,dewey,descendants,record,7,99,0,90.886,0
+Flask,dewey,exact,dataset,7,1,0,52.024,0
+Flask,dewey,exact,edited,7,1,0,52.46,0
+Flask,dewey,exact,edited_child,7,1,0,56.894,0
+Flask,dewey,exact,record,7,1,0,81.298,0
+Flask,dewey,insert,head,14,0.0,832.0,23667.75,15
+Flask,dewey,insert,middle,14,0.0,416.0,23314.05,15
+Flask,dewey,insert,tail,14,0.0,0.0,22389.95,15
+Flask,ordpath,delete,head,14,0.0,0.0,20679.45,15
+Flask,ordpath,delete,middle,14,0.0,0.0,20597.5,15
+Flask,ordpath,delete,tail,14,0.0,0.0,20666.6,15
+Flask,ordpath,descendants,dataset,7,3046,0,1917.008,0
+Flask,ordpath,descendants,edited,7,832,0,371.602,0
+Flask,ordpath,descendants,edited_child,7,25,0,63.304,0
+Flask,ordpath,descendants,record,7,99,0,96.832,0
+Flask,ordpath,exact,dataset,7,1,0,61.264,0
+Flask,ordpath,exact,edited,7,1,0,50.318,0
+Flask,ordpath,exact,edited_child,7,1,0,51.45,0
+Flask,ordpath,exact,record,7,1,0,51.662,0
+Flask,ordpath,insert,head,14,0.0,0.0,19445.0,15
+Flask,ordpath,insert,middle,14,0.0,0.0,20136.05,15
+Flask,ordpath,insert,tail,14,0.0,0.0,21292.45,15
+NYC 311,dde,delete,head,14,0.0,0.0,23770.9,15
+NYC 311,dde,delete,middle,14,0.0,0.0,25584.6,18
+NYC 311,dde,delete,tail,14,0.0,0.0,23166.05,18
+NYC 311,dde,descendants,dataset,7,6499,0,5653.574,0
+NYC 311,dde,descendants,edited,7,832,0,494.222,0
+NYC 311,dde,descendants,edited_child,7,25,0,71.748,0
+NYC 311,dde,descendants,record,7,22,0,63.636,0
+NYC 311,dde,exact,dataset,7,1,0,54.982,0
+NYC 311,dde,exact,edited,7,1,0,55.018,0
+NYC 311,dde,exact,edited_child,7,1,0,55.878,0
+NYC 311,dde,exact,record,7,1,0,60.938,0
+NYC 311,dde,insert,head,14,0.0,0.0,19908.05,15
+NYC 311,dde,insert,middle,14,0.0,0.0,23903.8,18
+NYC 311,dde,insert,tail,14,0.0,0.0,22269.6,18
+NYC 311,dewey,delete,head,14,0.0,806.0,30943.55,15
+NYC 311,dewey,delete,middle,14,0.0,390.0,23737.55,15
+NYC 311,dewey,delete,tail,14,0.0,26.0,22974.2,15
+NYC 311,dewey,descendants,dataset,7,6499,0,6198.972,0
+NYC 311,dewey,descendants,edited,7,832,0,548.278,0
+NYC 311,dewey,descendants,edited_child,7,25,0,109.674,0
+NYC 311,dewey,descendants,record,7,22,0,63.08,0
+NYC 311,dewey,exact,dataset,7,1,0,104.426,0
+NYC 311,dewey,exact,edited,7,1,0,69.196,0
+NYC 311,dewey,exact,edited_child,7,1,0,63.988,0
+NYC 311,dewey,exact,record,7,1,0,62.492,0
+NYC 311,dewey,insert,head,14,0.0,832.0,24926.25,15
+NYC 311,dewey,insert,middle,14,0.0,416.0,26271.5,15
+NYC 311,dewey,insert,tail,14,0.0,0.0,22831.7,15
+NYC 311,ordpath,delete,head,14,0.0,0.0,21982.75,15
+NYC 311,ordpath,delete,middle,14,0.0,0.0,21831.75,15
+NYC 311,ordpath,delete,tail,14,0.0,0.0,23116.3,15
+NYC 311,ordpath,descendants,dataset,7,6499,0,4769.854,0
+NYC 311,ordpath,descendants,edited,7,832,0,796.066,0
+NYC 311,ordpath,descendants,edited_child,7,25,0,127.178,0
+NYC 311,ordpath,descendants,record,7,22,0,89.0,0
+NYC 311,ordpath,exact,dataset,7,1,0,106.894,0
+NYC 311,ordpath,exact,edited,7,1,0,106.798,0
+NYC 311,ordpath,exact,edited_child,7,1,0,107.402,0
+NYC 311,ordpath,exact,record,7,1,0,74.964,0
+NYC 311,ordpath,insert,head,14,0.0,0.0,21013.85,15
+NYC 311,ordpath,insert,middle,14,0.0,0.0,24159.1,15
+NYC 311,ordpath,insert,tail,14,0.0,0.0,22922.7,15

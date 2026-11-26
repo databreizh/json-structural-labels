@@ -1,0 +1,301 @@
+\documentclass[runningheads]{llncs}
+\usepackage{graphicx,booktabs,url,lmodern,amsmath}
+% chemins & extensions d’images
+\graphicspath{{figures/}}
+\DeclareGraphicsExtensions{.pdf,.png,.jpg}
+
+
+\begin{document}
+\title{When Maintenance Strategy Reverses the Choice of JSON Structural Labels}
+\titlerunning{Maintenance Strategy and JSON Structural Labels}
+
+\author{Anonymous Authors}
+\authorrunning{Anonymous Authors}
+\institute{Anonymous Institution}
+\maketitle
+
+\begin{abstract}
+Maintenance strategy can reverse the choice of structural labeling scheme for a JSON secondary index. For the same insertion of an object key into a 100,000-node tree, dense Dewey rewrites 514 existing entries under either strategy. Dynamic Dewey (DDE) is faster by 1.72\,ms in local maintenance, while Dewey is faster by 17.39\,ms under whole-tree maintenance, measured as median paired differences. Split timing identifies label-map construction as the dominant source of DDE's global overhead. We isolate document size from rewrite volume on a common SQLite index and test array edits and lexicographically ordered object-key insertions. Dewey, DDE, and ORDPATH also support indexed equality and descendant reads after mixed edits with prefix-preserving keys.
+\keywords{JSON \and Structural labeling \and Secondary indexes \and Incremental maintenance}
+\end{abstract}
+
+\section{Introduction}
+JSON is widely used in APIs, document stores, and data pipelines. Structural labels can support operations on nested documents by recording where a value occurs or summarizing the subtree rooted at that value. The practical question is which representation to use when an application needs frequent updates, structural navigation, or differencing between versions.
+
+XML labeling schemes provide useful starting points. Region encodings support ancestry tests through interval containment, and Dewey and ORDPATH represent tree positions through ordered sequences of components. JSON requires additional choices about how to traverse unordered objects, preserve array order, and handle changes to either kind of container.
+
+\paragraph{Motivating example.}
+A ticket application stores an ordered history of events. Consider the following document:
+\begin{verbatim}
+{"ticket":"INC-42","events":[
+  {"at":"09:00","type":"opened"},
+  {"at":"09:20","type":"resolved"}
+]}
+\end{verbatim}
+An \texttt{assigned} event timestamped \texttt{09:10} arrives late and is inserted between the existing events. To support lookups and descendant enumeration, the application maintains a secondary index on node labels. With dense Dewey numbering, the \texttt{resolved} object moves from sibling rank 2 to rank 3. Its label and those of its two field values change, so the index rewrites three existing entries. DDE and ORDPATH allocate a label for the new object between its neighbors and preserve the existing entries. All three schemes add three entries for the new subtree. If the incoming event instead belongs at the end of the history, all three preserve existing entries.
+
+A MongoDB multikey index on \texttt{events.type} can answer which tickets contain a given event type~\cite{mongodbMultikey}. The counts in this example apply to our index keyed by structural node labels. If a shifted event has a larger nested payload, Dewey must also update the labels of those descendants. Thus the number of shifted siblings alone does not determine the index work.
+ 
+
+The same edit can favor different labeling schemes depending on how the label map is maintained. In our 100,000-node object experiment, inserting one key changes 514 surviving Dewey labels under either strategy and zero under DDE. For this edit, DDE is faster by a median paired 1.72\,ms with local maintenance, while Dewey is faster by 17.39\,ms in the whole-tree baseline. A split-timing experiment traces the dominant difference in the whole-tree baseline to label-map construction. This phase exposes a structural difference: dense Dewey labels are a function of the current snapshot under a fixed child ordering, whereas preserving dynamic labels requires the prior allocations. The paper makes three contributions:
+\begin{enumerate}
+\item We compare local maintenance across array insertion positions and verify indexed exact and descendant reads for Dewey, DDE, and ORDPATH after mixed edits (Section~\ref{sec:indexed-reads}).
+\item We separate document size from the number of affected nodes in a factorial array experiment, holding encoding and SQLite settings fixed across whole-tree and local maintenance (Section~\ref{sec:scale}).
+\item We extend the comparison to lexicographically ordered object keys at up to 100,000 nodes, estimate uncertainty from paired repetitions, and identify which phase drives the ranking reversal. These measurements inform workload-specific calibration (Section~\ref{sec:objects}).
+\end{enumerate}
+
+\section{Related Work}
+
+\paragraph{Ordered trees in relational and native stores.}
+Tatarinov et al.~\cite{tatarinov2002dewey} compare global, local, and Dewey order encodings for XML stored in relations, including ordered queries and updates. Their local order encoding concerns the information stored in a label. Our local maintenance mode instead concerns which nodes an update visits while holding the label scheme fixed. O'Neil et al.~\cite{o2004ordpath} use insertion-friendly hierarchical labels as clustered keys in a relational XML node table. Their compressed encoding preserves document order and supports structural navigation. H\"arder et al.~\cite{harder2007deweyids} evaluate range and prefix schemes and develop DeweyIDs for stable identity, navigation, and locking in a native XML DBMS. BOXes~\cite{silberstein2005boxes} directly address the I/O cost of maintaining order-based labels by changing the underlying data structure.
+
+\paragraph{Dynamic label evaluations.}
+Sans and Laurent~\cite{sans2008prefix} classify prefix-based XML labels by supported relationships, encoding, and update robustness, and compare their performance. Haw and Lee~\cite{haw2011survey} situate node labeling within XML storage and query processing. O'Connor and Roantree~\cite{oconnor2012scooter} review dynamic labeling challenges and propose SCOOTER. Cohen et al.~\cite{cohen2010dynamic} establish label-length bounds for immutable online ancestry labels. These bounds concern label size under the specified online model. Our growth measurements describe realized key sizes on concrete insertion sequences and encodings.
+
+
+Xu et al.~\cite{xu2009dde} compare DDE, CDDE, ORDPATH, and QED-Dewey on XMark, NASA, and Treebank. Their evaluation includes label size, construction, structural relationship tests, and uniform and skewed insertions. Our exploratory experiment likewise measures label growth under repeated insertion. Our controlled comparison pairs dynamic DDE with dense Dewey and includes the transactional maintenance of a secondary index. We vary the shifted suffix and overall tree size independently, and compare whole-tree with local maintenance using the same physical setup. Our QED variant applies quaternary allocation to interval endpoints, whereas QED-Dewey in Xu et al.\ applies it to path components~\cite{li2005qed,xu2009dde}. The byte sizes we report use prototype encodings, and the indexed-read encoding preserves prefixes while leaving document ordering to a separate operation. Comparisons with the original compressed schemes therefore concern their logical behavior.
+
+\paragraph{JSON indexing and document stores.}
+Formal JSON models and JSONiq define navigation and query semantics~\cite{bourhis2017json,florescu2013jsoniq}. MongoDB multikey indexes support predicates on array values, including fields inside embedded documents~\cite{mongodbMultikey}. SirixDB decomposes JSON into nodes with stable identifiers and maintains versioned secondary indexes for names, paths, and typed values. Its JSON update-diff machinery supports optional Dewey IDs~\cite{sirixArchitecture,sirixDiff}. Argo maps JSON documents to relational schemas and includes NoBench for JSON queries~\cite{chasseur2013argo}. Sinew exposes SQL over multi-structured data through a flexible relational representation~\cite{tahara2014sinew}, and JSON Tiles targets analytical execution over semi-structured data~\cite{durner2021json}. These designs give context for JSON storage and query access. Our SQLite index is keyed by structural labels of individual node instances and returns identifiers for exact and descendant queries. The experiment isolates label and index maintenance in that interface, with stable node identity held constant. It leaves the performance of a complete document store, including value indexing and revision management, outside its scope.
+
+\section{Structural Labeling Schemes}
+\label{sec:schemes}
+
+We treat each object, array, or scalar value as a node. Edges from objects carry member names. Edges from arrays carry positions. We assume distinct member names within each object, visit them in lexicographic order for deterministic labeling, and preserve array order.
+
+\paragraph{Focal schemes.}
+Dense Dewey appends the one-based sibling rank to the parent label. Ancestry is a strict prefix test on complete components. Insertion shifts the ranks of subsequent siblings and changes the labels of their descendants. ORDPATH reserves even components for allocation between siblings~\cite{o2004ordpath}. DDE adds adjacent sibling vectors componentwise to allocate an intermediate label and compares paths after normalization by the first component~\cite{xu2009dde}. These dynamic allocations preserve the labels of surviving nodes in the edits studied here.
+
+\paragraph{Exploratory variants.}
+Region-JSON uses dense depth-first entry and exit timestamps to test interval containment. Rational intervals and QED allocate new endpoints between anchors~\cite{li2005qed}. Hash-JSON combines a dense positional path with a digest over typed values and ordered child digests. The prime-product scheme encodes ancestry by divisibility, and JSON Pointer uses member names and array offsets~\cite{rfc6901}. Stable path groups array positions under a wildcard and uses stable node IDs, parent links, and preorder ranks for instance navigation.
+
+\paragraph{Capabilities and auxiliary state.}
+Table~\ref{tab:capabilities} distinguishes the structural information available from labels from operations requiring separate state. The prototype uses stable internal IDs for all schemes. Array offsets can be recovered directly from dense Dewey components or JSON Pointer tokens. Dynamic components define sibling order, and a rank or child lookup needs additional work.
+
+\begin{table}[t]
+\centering
+\caption{Capabilities of the explored representations. Order denotes semantic document order, independent of the SQLite byte encoding.}
+\label{tab:capabilities}
+\small
+\begin{tabular}{lp{2.5cm}p{2.1cm}p{3.1cm}}
+\toprule
+Representation & Instance ancestry & Document order & Distinctive auxiliary state or service\\
+\midrule
+Region, rational, QED & Interval containment & Entry order & Two bounds per node\\
+Dewey, ORDPATH & Component prefix & Ordered components & Sibling ranks or dynamic codes\\
+DDE & Proportional prefix & Normalized components & Integer label vectors\\
+JSON Pointer & Token prefix & Typed traversal & Container types for numeric tokens\\
+Prime product & Divisibility & Auxiliary state & Distinct edge primes\\
+Hash-JSON & Positional prefix & Positional path & Digest for subtree comparison\\
+Stable path & Auxiliary parent links & Auxiliary ranks & Stable instance IDs and navigation\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental Methodology}
+\label{sec:method}
+
+\paragraph{Prototype and measures.}
+The Python prototype assigns stable internal identifiers to follow node instances across edits. SQLite stores one row per node and maintains a secondary B-tree index on the serialized label. The whole-tree mode is a reference baseline for snapshot-oriented pipelines, where the prior and new document trees are available. In the whole-tree experiments, after each edit the prototype recomputes the label table over the entire tree, retaining prior labels where the scheme permits. It compares snapshots by internal identifier and applies the resulting inserts, deletes, and label changes in a transaction. We count logical updates to existing entries and measure elapsed time for the in-memory edit, label computation, and the SQLite phase. The latter includes delta detection, serialization, SQL execution, and commit. The controlled single-edit runs start from a fresh SQLite file with a rollback journal and \texttt{synchronous=FULL}. Initialization and index verification are outside the timed interval.
+
+\paragraph{Synthetic insertions.}
+All ten variants receive 80 successive insertions at index 1 in a synthetic array initially containing 50 objects, in three independent runs per variant. Each new entry becomes the right neighbor of the next insertion. We count rewritten entries and report the maximum serialized key size after the first and last edits. The size excludes node identifiers and SQLite page overhead.
+
+\paragraph{Corpus-based size and position sweeps.}
+The inputs are an export of 32 issues from \texttt{pallets/flask}, with pull requests filtered out, and an export of 200 NYC 311 service requests~\cite{github-api,nyc-311}. The source trees contain 3,047 and 6,500 nodes, respectively. For Flask, we repeat a ten-node label object within one issue's \texttt{labels} array to set its initial length to 1, 8, 32, or 128. We swap the target issue with the issue at array index 0, 16, or 31. For NYC 311, we partition the 200 records in input order into three sibling arrays and edit the middle array. Its initial length is 1, 4, 8, 16, 32, or 128 and its records start at the beginning, near the middle, or at the end of the original sequence. This partition holds the tree size at 6,503 nodes and can change the specific records in the target. The sweeps use Region, Dewey, DDE, ORDPATH, and QED. Each Flask condition uses seven runs of five head insertions and each NYC 311 condition uses five runs of three head insertions. The inserted object has one scalar field and adds two nodes.
+
+\paragraph{Controlled paired comparison.}
+We embed each corpus under a fixed background field and distribute the same 512 scalar values between payload arrays in a target and a control branch. The target array always has two objects. A head insertion shifts the paths of the two objects and their payload arrays, along with any scalars allocated to the target branch. With $p$ scalars in that branch, Dewey rewrites $p+4$ existing entries and DDE rewrites zero. Within each corpus, the total node count, depth histogram, target length, and insertion position are fixed. We test nine levels from 4 to 516 Dewey rewrites with 15 paired runs per corpus, level, and environment. We repeat the protocol on Linux and Windows, for 270 pairs per environment. Both methods in a pair receive identical input and a fresh database. A fixed pseudorandom seed determines condition order and method order within pairs. We summarize paired differences with the median and interquartile range (IQR).
+
+\paragraph{Local maintenance and insertion position.}
+We distribute the target payload across its two existing objects and insert the same two-node subtree at index 0, 1, or 2. At a fixed payload level, the three positions share the same pre-edit tree. Dewey recomputes the new subtree and the shifted suffix, while DDE and ORDPATH allocate a label from neighboring siblings and label only the inserted subtree. Each method writes its delta directly into the same SQLite schema. Full recomputation and a scan of the secondary index verify the resulting labels outside the timed interval. We time 15 matched triplets per corpus, position, and payload level on Linux.
+
+\section{Experimental Results}
+\label{sec:results}
+
+\subsection{Key growth under repeated insertion}
+DDE, ORDPATH, QED, rational intervals, and the stable-path baseline preserve all existing index entries throughout the 80-edit synthetic sequence. Their maximum serialized key sizes evolve differently. From the first to the last insertion, the maximum stays at 12 bytes for DDE, grows from 12 to 14 for ORDPATH, from 22 to 180 for QED, and from 33 to 215 for rational intervals. The stable-path baseline stays at 53 bytes. These numbers describe the prototype encodings, including text representations for QED and ORDPATH.
+
+\subsection{Array size and document position}
+For the Flask array with one initial element, Region rewrites a median of 3,013, 1,433, and 67 entries at the early, middle, and late positions, respectively. Dewey rewrites 14 at all three positions because the affected paths are confined to the target array's shifted subtrees. DDE, ORDPATH, and QED preserve existing labels across both sweeps.
+
+\begin{table}[t]
+\caption{Median latency for head insertions at the middle document position. Rewrites count existing Dewey entries. DDE rewrites zero.}
+\label{tab:sweeps}
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Corpus & Length & Rewrites & Dewey (ms) & DDE (ms)\\
+\midrule
+Flask & 8 & 84 & 2.35 & 2.59\\
+Flask & 32 & 324 & 3.69 & 2.60\\
+NYC 311 & 8 & 266 & 5.35 & 5.47\\
+NYC 311 & 16 & 530 & 6.95 & 5.40\\
+NYC 311 & 128 & 4,224 & 23.68 & 5.97\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:sweeps} shows that the latency ranking changes with the initial array length. Dewey leads DDE at length 8 and DDE leads at 32 at every tested Flask position. On NYC 311, the ordering varies across positions at length 8 and DDE leads at all three positions by length 16. The two sweeps differ in background tree and record structure. The paired comparison below varies rewrite volume at fixed tree size within each corpus.
+
+\subsection{The Dewey--DDE crossover}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{dewey_dde_crossover}
+\caption{Paired latency differences (Dewey minus DDE) at fixed document size on Linux and Windows. All four panels share the same axes. Positive values favor DDE. The shaded band spans the first and third quartiles of the total difference over 15 pairs at each point. Phase curves are medians of paired differences.}
+\label{fig:crossover}
+\end{figure}
+
+Figure~\ref{fig:crossover} shows that the median paired label computation gap favors Dewey at every tested level in both environments. On Linux, the median total gap is effectively zero at 132 Flask rewrites and favors DDE by 0.29\,ms at 196 (IQR 0.12--0.36\,ms). For NYC 311, the median changes sign between 196 and 260 rewrites, and the IQR lies wholly above zero at 388 (0.49--1.13\,ms).
+
+On Windows, the Flask median favors DDE at 132 rewrites, returns slightly in favor of Dewey at 196, and favors DDE at all tested levels from 260 onward. For NYC 311, the median changes sign between 196 and 260 rewrites, with the IQR crossing zero at both 260 and 388. At 516 rewrites, the median total advantage of DDE is 6.70\,ms on Flask and 3.34\,ms on NYC 311 under Windows, compared with 1.78 and 1.04\,ms under Linux. At that level, Dewey's median SQLite-phase penalty is 9.80 and 7.19\,ms under Windows, compared with 2.45 and 2.43\,ms under Linux. The ranking reversal recurs in both environments, and the transition is sensitive to the workload and execution environment.
+
+\subsection{Local maintenance across insertion positions}
+\label{sec:local}
+
+We evaluate 810 matched triplets, for 2,430 verified insertions in total. With $p$ scalars split evenly between the two existing target subtrees, Dewey rewrites $p+4$ entries at the head, $p/2+2$ in the middle, and zero at the tail. DDE and ORDPATH preserve all existing labels at all nine payload levels. These counts exclude the two new entries written by every method.
+
+\begin{table}[t]
+\centering
+\caption{Local update latency in milliseconds at the largest target payload ($p=512$). Values are medians over 15 runs per condition.}
+\label{tab:local}
+\begin{tabular}{llrrrr}
+\toprule
+Corpus & Position & Dewey rewrites & Dewey & DDE & ORDPATH\\
+\midrule
+Flask   & Head   & 516 & 1.962 & 0.060 & 0.060\\
+        & Middle & 258 & 1.005 & 0.061 & 0.060\\
+        & Tail   &   0 & 0.053 & 0.058 & 0.057\\
+NYC 311 & Head   & 516 & 2.016 & 0.077 & 0.068\\
+        & Middle & 258 & 0.966 & 0.074 & 0.075\\
+        & Tail   &   0 & 0.077 & 0.066 & 0.075\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:local} shows the largest payload condition. Moving the insertion point from head to middle halves the number of shifted entries and approximately halves Dewey's total latency. Both dynamic schemes have similar median latencies at these positions. At the tail all three schemes preserve existing labels and their observed latencies are close. The middle 50\% of paired Dewey-minus-DDE differences at the tail spans zero in both corpora at this payload. These results place the whole-tree crossover in context. With local labeling, DDE and ORDPATH avoid work on unchanged subtrees, while Dewey remains competitive when there is no shifted suffix.
+
+\section{Indexed Reads After Local Updates}
+\label{sec:indexed-reads}
+
+\paragraph{Prefix encoding.}
+We use a separate, prefix-preserving BLOB encoding for this experiment. Each path component ends with the byte \texttt{/}. Dewey and ORDPATH use signed decimal components. In DDE, a raw label $(a_1,\ldots,a_d)$ encodes the path $(a_i/a_1)_{i=1}^{d}$, with each fraction reduced and any denominator separated by an underscore. This normalization makes proportional prefixes byte-identical, including after dynamic allocations. For all three schemes, a strict descendant key begins with its ancestor's complete key. For a key $k$ ending in \texttt{/}, the strict range $k < \mathit{label} < k^{+}$ selects its descendants, where $k^{+}$ replaces the final slash by the next byte. The same B-tree supports equality lookups. Lexicographic key order in this encoding does not define document order.
+
+\paragraph{Persistent update sequence.}
+For each corpus, we place the records in one array and build a second array of 32 synthetic objects, each containing a 24-scalar payload. We execute four alternating edits (insert, delete, insert, delete) in each of three zones, in order from head to middle to tail. Each deletion removes an adjacent existing object and each insertion adds a same-sized object. All 12 edits share one SQLite index, with a transaction per edit. Each corpus--scheme combination has seven fresh repetitions, with shuffled scheme order. After each edit we verify label agreement with full recomputation using the surviving labels for the dynamic schemes. We additionally verify key uniqueness and exact correspondence between the tree and the rows in SQLite.
+
+Local maintenance follows three steps. First, change the target array and identify the new or deleted subtree. Second, compute the label delta. Dewey visits the shifted suffix and any inserted subtree. DDE and ORDPATH allocate a new key from the surviving neighbors on insertion and preserve surviving labels on deletion. Third, apply only the new, deleted, or changed rows to SQLite. The number of old labels recomputed by Dewey equals the combined node count of the shifted subtrees. All schemes also incur the common cost of editing the in-memory array.
+
+\paragraph{Read workload.}
+After the sequence, we query four targets per run: the first source record, the source array, the edited array and a child of the edited array. We check the exact and descendant results against traversal of the in-memory tree and use \texttt{EXPLAIN QUERY PLAN} to verify that both SQL statements search the label index. Each timing averages 50 successive executions with known, pre-encoded bounds on the same connection. We fetch node identifiers, exclude bound construction and report the median across repetitions. These are warm index probes and range scans with result materialization.
+
+\begin{table}[t]
+\caption{Median latency of indexed reads after the update sequence, in microseconds. Exact lookup returns one node. The two descendant queries return the indicated number of identifiers.}
+\label{tab:reads}
+\centering
+\begin{tabular}{llrrrr}
+\toprule
+Corpus & Query & Nodes & Dewey & DDE & ORDPATH\\
+\midrule
+Flask & Exact, edited array & 1 & 4.43 & 4.48 & 5.84\\
+      & Record descendants & 99 & 30.76 & 36.16 & 32.11\\
+      & Array descendants & 3,046 & 963.71 & 1,108.02 & 1,054.98\\
+NYC 311 & Exact, edited array & 1 & 4.94 & 5.31 & 4.87\\
+        & Record descendants & 22 & 10.62 & 12.49 & 10.76\\
+        & Array descendants & 6,499 & 2,010.15 & 2,060.71 & 1,925.31\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results.}
+Across 504 verified edits, DDE and ORDPATH leave all surviving entries unchanged. Dewey rewrites a median of 832 existing entries for a head insertion and 806 for a head deletion on both corpora. Median head insertion latency ranges from 2.51 to 2.60\,ms for Dewey and from 0.33 to 0.37\,ms for DDE and ORDPATH. The largest observed encoded key is 18 bytes for DDE and 15 bytes for Dewey and ORDPATH in this sequence. These are maxima under the prefix encoding, which differs from the serialization used in the earlier experiments.
+
+In Table~\ref{tab:reads}, the increase in latency from record to source-array retrieval is much larger than the spread among schemes for the same query. The range scan gives all three schemes comparable access paths at these cardinalities. The result applies to identifier retrieval with pre-encoded bounds. Ordered output, node content retrieval and query parsing would add work outside these timings.
+
+\section{Separating Tree Size from Rewrite Volume}
+\label{sec:scale}
+
+\paragraph{Factorial design.}
+We cross three initial tree sizes ($N=1{,}024$, $4{,}096$, and $16{,}384$ nodes) with four counts of existing entries rewritten by Dewey ($R=4$, 68, 260, and 516). A fixed-depth synthetic fixture has a background branch and a two-object target array. At fixed $N$, moving scalar leaves from the background branch to the first target subtree preserves the depth histogram and changes $R$. At fixed $R$, additional nodes go into the background branch and the edited subtree stays identical. Each operation inserts the same 26-node subtree at the head. We run Dewey and DDE in global and local modes, using the same prefix encoding and SQLite transaction settings as in Section~\ref{sec:indexed-reads}. Nine matched blocks per condition give 432 timed insertions in randomized order. Each run uses a fresh database. We verify the label delta against full recomputation and compare every index entry with the expected encoding after each insertion, outside the timed interval.
+
+\paragraph{Cost decomposition.}
+For each matched pair let $\Delta T=T_{\mathrm{Dewey}}-T_{\mathrm{DDE}}$. We measure time from the start of the in-memory edit until the delta is available, $T_{\mathrm{delta}}$, and from that point until the transaction commits, $T_{\mathrm{SQL}}$. This yields the exact paired identity
+\[
+ \Delta T(N,R)=\Delta T_{\mathrm{delta}}(N,R)+\Delta T_{\mathrm{SQL}}(N,R).
+\]
+A descriptive approximation for the second term is $b(N)+R\,c(N)$, where $b(N)$ absorbs differences in fixed work and $c(N)$ summarizes the marginal cost of processing a rewritten entry. This phase includes serialization and the transaction, so $c(N)$ describes an effective cost in this setup. In global mode, delta preparation includes a full traversal and comparison of snapshots. In local mode, label work follows the shifted suffix for Dewey and the new subtree for DDE. Both share the target-array edit. This design varies the background size with a two-object target array throughout.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{scale_tradeoff}
+\caption{Median paired Dewey-minus-DDE latency at each tree size and rewrite count. Positive values favor DDE. The upper panels show total latency. The lower panels show the SQLite phase, including serialization. Each point summarizes nine pairs.}
+\label{fig:scale}
+\end{figure}
+
+\paragraph{Results.}
+At 516 rewrites, the median paired gap under local maintenance favors DDE by 1.31, 1.35, and 1.24\,ms as $N$ increases. The IQRs are 1.15--1.47, 1.13--1.41, and 1.22--1.48\,ms. At four rewrites, the absolute median gap stays below 0.09\,ms in local mode. With global maintenance at 516 rewrites, the corresponding gaps are $+0.89$, $+0.23$, and $-0.88$\,ms, with IQRs spanning zero at the two larger sizes. The global curves are noisy at 16,384 nodes, so they do not identify a precise crossover.
+
+The SQLite-phase gap at 516 rewrites ranges from 1.01 to 1.18\,ms across the six size--mode combinations. Across the four observed rewrite levels, ordinary least squares on the phase medians gives descriptive slopes of approximately 2.1--2.5\,$\mu$s per rewrite. Figure~\ref{fig:scale} shows that the global and local total curves can differ substantially even when the corresponding SQLite-phase curves are close. With the target shape and edit fixed here, local maintenance keeps the total gap more stable as the background grows. The four rewrite levels and nine pairs per point support a comparison within the measured range.
+\section{Object-Key Insertions at Larger Scale}
+\label{sec:objects}
+
+Object-key order is a choice of our index. We sort object keys lexicographically to assign deterministic sibling ranks. Inserting a key inside that order shifts dense ranks even though the JSON object itself has no semantic member order. We insert key \texttt{m}, with a 26-node value subtree, between \texttt{a} and \texttt{z}. At fixed tree size we redistribute scalar leaves between the background and the value of \texttt{z}. This fixes the total number of nodes and the depth histogram while varying the shifted subtree. We cross 4,096 and 100,000 initial nodes with 2, 66, and 514 Dewey rewrites. Each condition has 15 randomized matched repetitions per scheme and maintenance mode. The prefix encoding, database setup, timing boundaries, and full verification follow the array experiment. All 360 insertions passed verification. DDE preserved every existing label.
+
+
+\paragraph{Paired uncertainty.}
+For each condition, we sort the 15 paired Dewey-minus-DDE total latencies. The fourth and twelfth order statistics give a two-sided nonparametric interval for the median of the paired differences~\cite{vanderparren1970}. Its pointwise coverage is $1-2\sum_{j=0}^{3}\binom{15}{j}2^{-15}\approx96.5\%$ under independent repetitions with a common continuous distribution. The intervals describe uncertainty within this execution environment and use no multiplicity adjustment. IQRs elsewhere describe observed run-to-run dispersion.
+
+\begin{table}[t]
+\centering
+\caption{Object-key insertion. Median paired Dewey-minus-DDE latency and pointwise 96.5\% confidence interval, in milliseconds. Positive values favor DDE.}
+\label{tab:objects}
+\begin{tabular}{rrlrr}
+\toprule
+Nodes & Rewrites & Maintenance & Median & Confidence interval\\
+\midrule
+4,096 & 2 & Global & \(-1.216\) & \([-2.623,-0.610]\) \\
+4,096 & 2 & Local & \(-0.109\) & \([-0.264,-0.061]\) \\
+4,096 & 66 & Global & \(-1.060\) & \([-2.152,-0.371]\) \\
+4,096 & 66 & Local & \(+0.055\) & \([+0.007,+0.118]\) \\
+4,096 & 514 & Global & \(+0.012\) & \([-0.973,+0.967]\) \\
+4,096 & 514 & Local & \(+1.327\) & \([+1.046,+2.932]\) \\
+100,000 & 2 & Global & \(-21.145\) & \([-49.568,-11.262]\) \\
+100,000 & 2 & Local & \(-0.054\) & \([-0.178,+0.045]\) \\
+100,000 & 66 & Global & \(-16.197\) & \([-35.174,+9.802]\) \\
+100,000 & 66 & Local & \(+0.063\) & \([-0.077,+0.134]\) \\
+100,000 & 514 & Global & \(-17.386\) & \([-31.886,-9.340]\) \\
+100,000 & 514 & Local & \(+1.724\) & \([+1.285,+3.064]\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At 514 rewrites, local maintenance on 4,096 nodes favors DDE by 1.33\,ms, while local maintenance on 100,000 nodes favors DDE by 1.72\,ms. Whole-tree maintenance on 100,000 nodes favors Dewey by 17.39\,ms for the same edit (Table~\ref{tab:objects}). The experiment uses fixed-depth synthetic trees, a single inserted key, and the same SQLite durability policy as the smaller experiment. Phase times include Python work and commit overhead.
+
+At 4,096 nodes the whole-tree baseline already favors Dewey by 1.22\,ms at two rewrites. At 514 rewrites the median gap is 0.01\,ms and its confidence interval spans zero. These results show a smaller Dewey advantage at low rewrite volume and leave the high-rewrite ranking unresolved at this size.
+
+\paragraph{Snapshot labels and historical allocations.}
+With a fixed child ordering, a dense Dewey label is a function of the current snapshot: each component is the current sibling rank. Computing the label map therefore requires no previous label allocations. Applying an index delta still requires access to prior keys or equivalent change information. For DDE and ORDPATH, different edit histories can yield different valid labels for the same ordered tree. Preserving previously allocated labels across snapshots therefore requires state equivalent to the earlier allocations and a way to match surviving nodes. The work needed to retrieve this state depends on the implementation, including its access strategy and the amount of unchanged structure it can reuse. The prototype supplies this correspondence through stable node identifiers and consults surviving sibling labels as allocation anchors. A compiled or more specialized implementation could reduce measured overhead while still depending on this state. A snapshot pipeline that preserves dynamic labels must therefore carry the prior allocations, or equivalent state, across edits.
+
+\paragraph{Where global preparation spends time.}
+In a separate nine-pair run of the 100,000-node, 514-rewrite condition, we split global preparation into editing the tree, constructing the label map, and deriving the delta from the two maps. The median paired DDE-minus-Dewey differences are less than 0.01\,ms for the edit, $+25.28$\,ms for label-map construction, and $-1.19$\,ms for snapshot comparison. The DDE traversal retrieves surviving labels by node ID and constructs lists of sibling labels and right-neighbor anchors throughout the tree. These operations share a timer, so the experiment quantifies the phase rather than the contribution of each operation. Snapshot comparison uses raw integer tuples, and fraction normalization occurs later, during key encoding in the SQLite phase.
+
+\paragraph{Workload calibration.}
+Count nodes in the shifted suffix of representative edits and measure matched pairs under the intended maintenance strategy, encoding, and transaction policy. Use the phase decomposition in Section~\ref{sec:scale} to see which cost changes with rewrite volume. Near a possible crossing, repeat the comparison at rewrite counts characteristic of the intended workload. Assess uncertainty on paired latency differences and check read costs on the target query mix. The experiments characterize the tested conditions and motivate this calibration workflow.
+
+\section{Discussion and Limitations}
+Rewrite count measures how much existing index state an edit invalidates. Its latency impact depends on the cost of rewriting entries and the extra work required to maintain dynamic labels. Whole-tree maintenance traverses the entire tree for each edit, so tree size also affects its computation budget. The experiment varies rewrite volume by relocating scalars between branches, which changes branch occupancy while preserving document size and the depth histogram.
+
+The two exports and constructed edits cover a limited set of document shapes and update patterns. The timed results describe this Python implementation, label serialization, and SQLite transaction policy. A Windows run of the synthetic insertion workload reproduced the rewrite counts and serialized sizes. The paired latency crossover was reproduced on Linux and Windows. The runs compare execution environments, which may differ in hardware, storage, and software configuration. The stable-path baseline measures path-index maintenance and excludes maintenance of order and ancestry navigation. The local experiment covers insertions into arrays on Linux. The persistent sequence additionally covers local deletions and indexed identifier retrieval. The factorial experiment uses a fixed-depth tree and a two-object target array, limiting claims about deeper trees and wide-array editing. The larger-scale test covers lexicographic key insertion only. Durability sensitivity and comparisons with complete document engines remain open, along with longer update histories, ordered output, and binary packing.
+
+\section{Conclusion}
+Maintenance strategy can reverse the latency ranking of structural labels. Dense Dewey labels depend on the current snapshot under a fixed child ordering. Preserving DDE and ORDPATH labels across edits requires state from previous allocations. In the 100,000-node object-key experiment, for the same insertion and 514 Dewey rewrites, DDE leads by 1.72\,ms under local maintenance and Dewey leads by 17.39\,ms under whole-tree maintenance. Profiling locates the dominant global overhead in construction of the label map in our prototype.
+
+The factorial experiment separates background tree size from the shifted suffix, and the mixed-edit experiment verifies that all three schemes can serve indexed equality and descendant reads. For a target workload, the phase breakdown helps assess how much local update work is avoided and how much snapshot reconciliation costs under the intended encoding and transaction policy.
+
+\bibliographystyle{splncs04}
+\bibliography{sample}
+
+\end{document}
+\endinput

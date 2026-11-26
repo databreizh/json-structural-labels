@@ -1,0 +1,47 @@
+{
+  "profile": "smoke",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "sqlite": "3.53.1",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "processor": "",
+  "jobs": {
+    "flask_sweep": {
+      "rows": 120,
+      "status": "validated"
+    },
+    "nyc_sweep": {
+      "rows": 180,
+      "status": "validated"
+    },
+    "synthetic": {
+      "rows": 80,
+      "status": "validated"
+    },
+    "global": {
+      "rows": 16,
+      "status": "validated"
+    },
+    "local": {
+      "rows": 72,
+      "status": "validated"
+    },
+    "read_write": {
+      "rows": 240,
+      "status": "validated"
+    },
+    "scale": {
+      "rows": 32,
+      "status": "validated"
+    },
+    "objects": {
+      "rows": 144,
+      "status": "validated"
+    },
+    "profile": {
+      "rows": 4,
+      "status": "validated"
+    }
+  },
+  "status": "validated"
+}
